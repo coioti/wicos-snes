@@ -4,7 +4,7 @@ O aplicativo funciona com o catálogo local. As consultas de mídia e descriçõ
 
 Com a opção ativa, o título público do jogo identificado no catálogo é usado em pedidos HTTPS a thumbnails.libretro.com, raw.githubusercontent.com e pt.wikipedia.org. O fornecedor recebe o título, o endereço IP e cabeçalhos de conexão. Abrir o artigo na Wikipédia é uma ação separada no navegador. O aplicativo não envia arquivos de ROM, caminhos locais, hashes ou saves a esses serviços.
 
-O modo online é opcional e separado. Criar um convite ou gerar uma resposta usa STUN do Google (stun.l.google.com) para estabelecer uma conexão WebRTC. O serviço e o participante podem conhecer seu IP. A sessão transmite imagem e áudio do jogo ao convidado e comandos ao anfitrião. Compartilhe códigos apenas em particular. Feche a sessão para parar.
+O modo online é opcional e separado. O modo manual ou a negociação após aceitar o jogador 2 usa STUN do Google (stun.l.google.com) para estabelecer uma conexão WebRTC. O serviço e o participante podem conhecer seu IP. A sessão transmite imagem e áudio do jogo ao convidado e comandos ao anfitrião. Compartilhe códigos apenas em particular. Feche a sessão para parar.
 
 Não há conta WICOS nem telemetria própria. A biblioteca, cópias das ROMs, capas, configurações e saves ficam em %APPDATA%\WICOS SNES. A desinstalação preserva essa pasta. Para excluir os dados, feche o programa, faça backup dos saves desejados e remova apenas essa pasta.
 
@@ -18,3 +18,6 @@ Políticas dos fornecedores
 
 Atualizações (opcionais)
 Em Configurações > Verificar atualizações, o app consulta api.github.com. A opção de verificar ao abrir começa desligada e independe de Dados online. O GitHub recebe o IP e a versão do app. Ao escolher baixar, o instalador vem do GitHub e de seus servidores de arquivos. A consulta não envia informações da biblioteca. A instalação requer confirmação. O instalador aberto fica na pasta temporária do Windows.
+
+Salas opcionais
+O teste, a criação e a entrada em salas enviam solicitações ao servidor escolhido. Ele recebe IPs, códigos e identificadores temporários. Após a aprovação, recebe descrições WebRTC com endereços de rede. Use um servidor de confiança. O serviço fornecido mantém salas em memória por até cinco minutos, com limpeza periódica, e limites temporários por IP. O proxy pode registrar IPs e horários. A partida e a ROM não passam pelo servidor de salas. O endereço escolhido fica nas configurações locais. Os convites manuais independem desse serviço.

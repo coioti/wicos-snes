@@ -1,6 +1,7 @@
 // O anfitrião roda a ROM. O convidado envia somente o estado do controle 2.
 let sendTimer;
 function disconnect() {
+  stopRoom();
   clearInterval(sendTimer);
   if (peer) {
     peer.onconnectionstatechange = null;
@@ -19,6 +20,7 @@ function wire(ch, host) {
   channel = ch;
   ch.onopen = () => {
     if (channel !== ch) return;
+    stopRoom();
     if (modal.open) modal.close();
     if (!host) {
       guest = true;
@@ -110,7 +112,7 @@ async function parseCode(code, type, expected) {
   return { description: {type, sdp:obj.sdp}, session };
 }
 
-function network(host) {
+function manualNetwork(host) {
   panel(host ? "Online · Anfitrião" : "Online · Jogador 2");
   if (peer && channel?.readyState === "open") {
     action("Encerrar sessão", () => { disconnect(); modal.close(); });

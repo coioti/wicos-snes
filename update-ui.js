@@ -18,7 +18,7 @@ async function checkVersion() {
 function showUpdates() {
   panel("Atualizações");
   modal.scrollTop = 0;
-  node("strong", "WICOS SNES 0.4.3  ·  Windows x64", content);
+  node("strong", "WICOS SNES 0.4.4  ·  Windows x64", content);
   node("p", "Consulte as versões estáveis no GitHub. O download e a instalação dependem da sua confirmação.", content);
   const label = node("label", "", content, "auto-update");
   const toggle = node("input", "", label);

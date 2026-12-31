@@ -86,5 +86,9 @@ else
       return img.toJPEG(90);
     });
     require("./updater").register(w, {app, ipcMain, shell, dialog});
+    ipcMain.handle("room-signal", (event, base, data) => {
+      if (event.sender !== w.webContents || event.senderFrame !== w.webContents.mainFrame) return {status:403};
+      return require("./signal-client").signal(base,data);
+    });
     w.loadFile("index.html");
   });

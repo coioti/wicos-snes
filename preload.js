@@ -33,6 +33,7 @@ function slot(n) {
   return file(active, ".save" + n);
 }
 contextBridge.exposeInMainWorld("api", {
+  signal: (base, data) => ipc.invoke("room-signal", base, data),
   checkUpdate: () => ipc.invoke("update","check"),
   cancelUpdate: () => ipc.send("update-stop"),
   async downloadUpdate(progress) {

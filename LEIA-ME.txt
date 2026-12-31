@@ -1,4 +1,4 @@
-WICOS SNES 0.4.3 • Windows x64 • Pré-lançamento
+WICOS SNES 0.4.4 • Windows x64 • Pré-lançamento
 Instale pelo pacote NSIS. Abra WICOS SNES no menu Iniciar.
 Para desinstalar, use Aplicativos instalados. Os dados são preservados.
 As consultas de mídia e textos começam desativadas. Para habilitar,
@@ -77,15 +77,18 @@ As saídas Full HD e 4K ampliam a imagem 4:3 para 1440x1080 ou 2880x2160
 antes do ajuste à janela. A resolução interna do SNES é preservada.
 O filtro CRT é aplicado na tela local. As sete conquistas são do aplicativo.
 
-ONLINE EXPERIMENTAL
-Use 0.4.3 nos dois PCs para códigos compactos. WICOS-CONVITE vai para o jogador 2. WICOS-RESPOSTA volta para o anfitrião. Não reutilize códigos antigos.
-1. O anfitrião abre um jogo para dois e clica em Online > Criar convite.
-2. Clique em Copiar convite e envie em particular.
-3. No outro PC, o convidado abre Jogar online, cola o convite e escolhe
-   Gerar resposta. Clica em Copiar resposta e devolve ao anfitrião.
-4. O anfitrião cola a resposta no campo Resposta do convidado e clica em Conectar.
-   Mantenham os diálogos abertos até a conexão. Para recomeçar, fechem
-   o diálogo e gerem códigos novos.
+SALAS ONLINE • EXPERIMENTAL
+1. Nos dois PCs, em Configurações > Servidor de salas, informe o mesmo
+   domínio HTTPS e clique em Testar e salvar. Consulte o tutorial da VPS.
+2. Na biblioteca, clique em Jogar online. O anfitrião escolhe o jogo,
+   cria uma sala e envia em particular os seis dígitos ao jogador 2.
+3. O jogador 2 abre Jogar online na biblioteca, informa os seis dígitos
+   e clica em Entrar em uma sala. Ele não precisa abrir uma ROM.
+4. Comparem a identificação exibida. Se for igual, o anfitrião aceita
+   o jogador 2. Mantenham as janelas abertas até a conexão.
+   Salas pendentes expiram em cinco minutos. A partida pode continuar.
+5. Sem servidor, use Usar convite manual nos dois computadores.
+   Abra o jogo e clique em Online para hospedar no modo manual.
 O convidado usa o controle/teclado P1 local e joga como P2 remoto.
 O anfitrião transmite vídeo e som. Só ele precisa da ROM. Atraso depende
 da rede. Conexão WebRTC direta com STUN do Google, sem servidor TURN.
