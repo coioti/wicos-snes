@@ -33,6 +33,15 @@ function slot(n) {
   return file(active, ".save" + n);
 }
 contextBridge.exposeInMainWorld("api", {
+  checkUpdate: () => ipc.invoke("update","check"),
+  cancelUpdate: () => ipc.send("update-stop"),
+  async downloadUpdate(progress) {
+    if (active || importing) return {state:"busy"};
+    const listener = (_, value) => progress(value);
+    ipc.on("update-progress", listener);
+    try { return await ipc.invoke("update","download"); }
+    finally { ipc.removeListener("update-progress", listener); }
+  },
   remote(enabled){ipc.send("remote",enabled===true)},
   article(id) {
     ipc.send("article", id);

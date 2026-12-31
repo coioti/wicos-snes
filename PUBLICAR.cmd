@@ -22,7 +22,7 @@ git init -b main || goto fail
 git config --local user.name "%WUSER%" || goto fail
 git config --local user.email "%WID%+%WUSER%@users.noreply.github.com" || goto fail
 git add -- .github .gitignore .gitattributes assets docs tests tools PUBLICAR.cmd *.md *.txt LICENSE *.json *.js *.css *.html catalog.py catalog.json.gz scenes.json.gz || goto fail
-git commit -m "Preparar WICOS SNES 0.4.1 para Windows" || goto fail
+git commit -m "Preparar WICOS SNES 0.4.2 para Windows" || goto fail
 gh repo create "%WUSER%/wicos-snes" --source=. --remote=origin --public || goto fail
 git -c credential.helper= -c "credential.helper=!gh auth git-credential" push -u origin main || goto fail
 echo Confira https://github.com/%WUSER%/wicos-snes/actions e leia docs\PUBLICAR.md

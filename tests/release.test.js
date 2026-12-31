@@ -26,9 +26,9 @@ test('nenhum acesso automático sem consentimento no processo principal',async()
  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'wicos-test-'))
  try {
  const electron={app:{getPath:()=>tmp,setPath(){},setName(){},setAppUserModelId(){},requestSingleInstanceLock:()=>true,whenReady:()=>Promise.resolve()},ipcMain:mock,
- BrowserWindow:class{webContents={setWindowOpenHandler(){},on(){},session:{setPermissionRequestHandler(){}}};loadFile(){}}}
+ BrowserWindow:class{webContents={setWindowOpenHandler(){},on(){},once(){},session:{setPermissionRequestHandler(){}}};loadFile(){}}}
  const src=fs.readFileSync('main.js','utf8')
- require('vm').runInNewContext(src,{__dirname:tmp,process:{env:{},platform:'win32'},require:k=>k==='electron'?electron:require(k)})
+ require('vm').runInNewContext(src,{__dirname:tmp,process:{env:{},platform:'win32'},require:k=>k==='electron'?electron:k==="./updater"?require("../updater"):require(k)})
  await new Promise(resolve=>setImmediate(resolve))
  assert.equal(await handlers.artwork({},'teste'),null)
  assert.equal(await handlers.synopsis({},'teste'),null)

@@ -7,13 +7,17 @@
 Organize your collection, set up two controllers and pick up where you left off.</p>
 
 <p align="center">
-  <a href="https://github.com/coioti/wicos-snes/releases/download/v0.4.1/WICOS-SNES-Setup-0.4.1.exe"><img src=".github/readme/download-en.png" width="265" alt="Download for Windows"></a>
+  <a href="https://github.com/coioti/wicos-snes/releases/download/v0.4.2/WICOS-SNES-Setup-0.4.2.exe"><img src=".github/readme/download-en.png" width="265" alt="Download for Windows"></a>
   <a href="https://coioti.github.io/wicos-snes/en.html"><img src=".github/readme/site-en.png" width="184" alt="Official website"></a>
 </p>
 
-<p align="center"><a href="https://coioti.github.io/wicos-snes/en.html#trailer"><strong>▶ Watch trailer · 44 s</strong></a> &nbsp;·&nbsp; <a href="https://github.com/coioti/wicos-snes/releases/tag/v0.4.1">v0.4.1 · Pre-release</a> &nbsp;·&nbsp; EXE · 162 MiB &nbsp;·&nbsp; <a href="https://github.com/coioti/wicos-snes/releases/download/v0.4.1/SHA256SUMS.txt">SHA-256</a> &nbsp;·&nbsp; <a href="https://coioti.github.io/wicos-snes/en.html#help">Support</a> &nbsp;·&nbsp; <a href="https://coioti.github.io/wicos-snes/en.html#donate">♡ Support the project</a></p>
+<p align="center"><a href="https://coioti.github.io/wicos-snes/en.html#trailer"><strong>▶ Watch trailer · 44 s</strong></a> &nbsp;·&nbsp; <a href="https://github.com/coioti/wicos-snes/releases/tag/v0.4.2">v0.4.2 · Pre-release</a> &nbsp;·&nbsp; EXE · 162 MiB &nbsp;·&nbsp; <a href="https://github.com/coioti/wicos-snes/releases/download/v0.4.2/SHA256SUMS.txt">SHA-256</a> &nbsp;·&nbsp; <a href="https://coioti.github.io/wicos-snes/en.html#help">Support</a> &nbsp;·&nbsp; <a href="https://coioti.github.io/wicos-snes/en.html#donate">♡ Support the project</a></p>
 
 The public installer is **unsigned**. Windows SmartScreen may display a warning. See the verification steps below before installing.
+
+**New in 0.4.2** · Open **Configurações** (Settings) and choose **Verificar atualizações** to check for stable releases or **Apoiar o projeto** for donation options. Users of 0.4.1 need to install this update manually.
+
+[Download the 0.4.2 source code (ZIP)](https://github.com/coioti/wicos-snes/archive/refs/tags/v0.4.2.zip)
 
 ![Coioti’s library with Donkey Kong Country selected](.github/readme/library.webp)
 
@@ -21,10 +25,10 @@ The public installer is **unsigned**. Windows SmartScreen may display a warning.
 
 ## From a folder to your first game
 
-1. **Verify the download.** Open PowerShell in your Downloads folder and run the command below. Compare the result with [SHA256SUMS.txt](https://github.com/coioti/wicos-snes/releases/download/v0.4.1/SHA256SUMS.txt). If they differ, discard the file. A matching hash checks integrity but does not verify the publisher.
+1. **Verify the download.** Open PowerShell in your Downloads folder and run the command below. Compare the result with [SHA256SUMS.txt](https://github.com/coioti/wicos-snes/releases/download/v0.4.2/SHA256SUMS.txt). If they differ, discard the file. A matching hash checks integrity but does not verify the publisher.
 
    ```powershell
-   Get-FileHash .\WICOS-SNES-Setup-0.4.1.exe -Algorithm SHA256
+   Get-FileHash .\WICOS-SNES-Setup-0.4.2.exe -Algorithm SHA256
    ```
 
 2. **Install the emulator.** Run the verified installer for your Windows account. Open **WICOS SNES** from the Start menu.

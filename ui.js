@@ -716,6 +716,12 @@ function settings() {
     db.volume = +v.value;
     persist();
   };
+  action("Verificar atualizações", showUpdates).id = "updates";
+  updateBadge();
+  const support = action("Apoiar o projeto", showSupport);
+  support.id = "support";
+  support.insertAdjacentHTML("afterbegin", '<i data-lucide="heart" aria-hidden="true"></i>');
+  icons();
   action("Abrir pasta de dados", () => api.win("data"));
   action("Buscar dados e capas pendentes", () => {
     modal.close();
@@ -726,7 +732,7 @@ function settings() {
     "F5 salva • F8 carrega • Espaço pausa • R rebobina • Tab acelera • F11 tela cheia • Esc volta. Use ROMs .sfc, .smc ou ZIP.",
     content,
   );
-  node("small", "WICOS SNES 0.4.1 • bsnes 115.1 • GPLv3+", content);
+  node("small", "WICOS SNES 0.4.2 • bsnes 115.1 • GPLv3+", content);
 }
 click("settings", settings);
 api.remote(db.remote===true);
@@ -735,3 +741,4 @@ render();
 click("progress", retry);
 retry();
 window.addEventListener("online", retry);
+if (db.autoUpdates === true) checkVersion();

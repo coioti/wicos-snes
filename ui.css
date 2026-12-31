@@ -627,3 +627,55 @@ h2 {
 #hero[hidden],#source[hidden]{display:none}
 
 .face{background: center / contain no-repeat url(assets/wicos.png)}
+
+#content #support,
+#content .coins button[aria-pressed="true"],
+#content .copy-address {
+  color: #101222;
+  background: var(--a);
+  font-weight: 700;
+}
+#content #support:hover,
+#content .copy-address:hover { filter: brightness(1.12); }
+.coins, .payment { display: flex; gap: .7vw; }
+.payment {
+  align-items: center;
+  gap: 1.4vw;
+  padding: 1vw;
+  margin-top: .75vw;
+  border: 1px solid #ffffff26;
+  background: var(--bg);
+  border-radius: .8vw;
+}
+.payment img {
+  width: clamp(148px, 13vw, 300px);
+  image-rendering: pixelated;
+  border-radius: .6vw;
+}
+.payment > div { min-width: 0; flex: 1; }
+.network { color: var(--a); margin-top: .25em; }
+.payment code {
+  display: block;
+  user-select: all;
+  overflow-wrap: anywhere;
+  margin: .75em 0;
+  font-size: 1em;
+}
+.payment small { display: block; min-height: 1.5em; }
+
+#settings.new-version::after {
+  content: "";
+  width: .65vw;
+  height: .65vw;
+  border-radius: 50%;
+  background: var(--a);
+}
+#content #updates, #content .primary-update {
+  border: 1px solid var(--a);
+  color: var(--a);
+  font-weight: bold;
+}
+.auto-update input { width: 1.2em; height: 1.2em; accent-color: var(--a); }
+#update-status { color: var(--a); font-weight: bold; }
+#update-actions progress { width: 100%; accent-color: var(--a); }
+#update-actions small { display: block; margin-bottom: .65em; }

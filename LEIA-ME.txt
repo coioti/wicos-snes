@@ -1,4 +1,4 @@
-WICOS SNES 0.4.1 • Windows x64 • Pré-lançamento
+WICOS SNES 0.4.2 • Windows x64 • Pré-lançamento
 Instale pelo pacote NSIS. Abra WICOS SNES no menu Iniciar.
 Para desinstalar, use Aplicativos instalados. Os dados são preservados.
 As consultas de mídia e textos começam desativadas. Para habilitar,
@@ -91,3 +91,8 @@ da rede. Conexão WebRTC direta com STUN do Google, sem servidor TURN.
 Alguns roteadores, NATs e firewalls podem impedir a conexão. Os códigos
 podem revelar dados de rede. Use somente com pessoas de confiança.
 
+
+ATUALIZAÇÕES E APOIO
+Abra Configurações > Verificar atualizações. Para receber um aviso na próxima inicialização com atualização disponível, marque Verificar ao abrir o WICOS SNES. Quando aparecer o ponto colorido, abra Configurações > Atualizar. Salve sua partida antes de baixar. Confira o pedido de confirmação e conclua o assistente do Windows. O instalador mantém a pasta de dados.
+O aplicativo usa a versão estável marcada como mais recente no GitHub. Pré-lançamentos não são oferecidos. SHA-256 confere integridade e não substitui assinatura do editor.
+Em Configurações > Apoiar o projeto, confira o endereço e a rede. As doações são opcionais.

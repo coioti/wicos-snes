@@ -85,5 +85,6 @@ else
         img = img.resize(width >= height ? { width: 740 } : { height: 740 });
       return img.toJPEG(90);
     });
+    require("./updater").register(w, {app, ipcMain, shell, dialog});
     w.loadFile("index.html");
   });

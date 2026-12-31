@@ -15,3 +15,6 @@ Políticas dos fornecedores
 - https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement
 - https://foundation.wikimedia.org/wiki/Policy:Privacy_policy
 - https://policies.google.com/privacy
+
+Atualizações (opcionais)
+Em Configurações > Verificar atualizações, o app consulta api.github.com. A opção de verificar ao abrir começa desligada e independe de Dados online. O GitHub recebe o IP e a versão do app. Ao escolher baixar, o instalador vem do GitHub e de seus servidores de arquivos. A consulta não envia informações da biblioteca. A instalação requer confirmação. O instalador aberto fica na pasta temporária do Windows.
