@@ -1,0 +1,33 @@
+name: WICOS website screenshots
+on:
+  push:
+    branches: [website-previews]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: c0b20d6772290b7dc25f61586de42b486e9a8ffd
+          path: app
+          persist-credentials: false
+      - run: |
+          cp capture.py [1-5].png app/
+          cd app
+          npm ci --ignore-scripts --no-audit
+          pip install playwright==1.52.0
+          sed -i 's/games: \[\],/games: window.mockGames,/' ui.js
+          python capture.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: screens
+          path: |
+            app/library.png
+            app/settings.png
+            app/controls.png
