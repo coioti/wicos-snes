@@ -178,7 +178,7 @@ function loop() {
   if (now < next) return;
   if (now - next > 80) next = now;
   try {
-    let a = pad(0),
+    let a = modal.open ? 0 : pad(0),
       b = channel?.readyState === "open" ? remote : pad(1);
     let frame = api.frame(a, b, turbo, reversing);
     draw(frame);
@@ -232,6 +232,7 @@ window.onkeydown = (e) => {
     return;
   }
   if (!game && !guest) return;
+  if (e.code==="F2" && duo){ e.preventDefault(); if(!e.repeat) chatPanel(); return; }
   e.preventDefault();
   if (e.repeat) return;
   press.add(e.code);

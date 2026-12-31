@@ -1,4 +1,4 @@
-WICOS SNES 0.4.5 • Windows x64 • Pré-lançamento
+WICOS SNES 0.4.6 • Windows x64 • Pré-lançamento
 Instale pelo pacote NSIS. Abra WICOS SNES no menu Iniciar.
 Para desinstalar, use Aplicativos instalados. Os dados são preservados.
 As consultas de mídia e textos começam desativadas. Para habilitar,
@@ -77,18 +77,28 @@ As saídas Full HD e 4K ampliam a imagem 4:3 para 1440x1080 ou 2880x2160
 antes do ajuste à janela. A resolução interna do SNES é preservada.
 O filtro CRT é aplicado na tela local. As sete conquistas são do aplicativo.
 
-SALAS ONLINE • EXPERIMENTAL
-1. Nos dois PCs, em Configurações > Servidor de salas, informe o mesmo
-   domínio HTTPS e clique em Testar e salvar. Consulte o tutorial da VPS.
-2. Na biblioteca, clique em Jogar online. O anfitrião escolhe o jogo,
-   cria uma sala e envia em particular os seis dígitos ao jogador 2.
-3. O jogador 2 abre Jogar online na biblioteca, informa os seis dígitos
-   e clica em Entrar em uma sala. Ele não precisa abrir uma ROM.
-4. Comparem a identificação exibida. Se for igual, o anfitrião aceita
-   o jogador 2. Mantenham as janelas abertas até a conexão.
-   Salas pendentes expiram em cinco minutos. A partida pode continuar.
-5. Sem servidor, use Usar convite manual nos dois computadores.
+SALAS ONLINE • 0.4.6
+1. Instale a 0.4.6 nos dois PCs. O endereço padrão é https://sala.codexus.dev.
+   Se já usa outro servidor, sua escolha será mantida. Para voltar ao oficial,
+   abra Configurações > Servidor de salas > Usar servidor oficial.
+   Abra Jogar online para consultar o indicador do servidor.
+2. Escolha o jogo, clique em Criar sala e envie o código ou o link em particular.
+3. O convidado abre o link no Windows ou cola o link ou os seis números
+   em Jogar online na biblioteca. Clique em Entrar em uma sala. Só o anfitrião
+   precisa da ROM. O link não troca o servidor configurado.
+4. Comparem a identificação antes de aceitar. A sala pendente dura cinco minutos.
+5. Durante a partida, a barra mostra o tempo de ida e volta entre os dois PCs.
+   Abra Chat ou pressione F2 para conversar. Esc fecha o chat.
+   Jogar novamente permite ao convidado pedir revanche. O anfitrião confirma
+   o reinício do mesmo jogo e a dupla continua conectada. Salve antes.
+6. Fechar sala encerra a conexão e mantém o jogo local. Sair da sala
+   leva o convidado à biblioteca. O botão × do chat só fecha a conversa.
+7. Se a conexão cair, mantenha o app aberto nos dois PCs enquanto a dupla
+   tenta se reconectar pela sala de reserva. Se falhar, crie outra sala.
+   Fechar o programa ou sair voluntariamente encerra a sessão.
+8. Sem servidor, escolha Usar convite manual nos dois computadores.
    Abra o jogo e clique em Online para hospedar no modo manual.
+   A recuperação por sala de reserva requer o servidor.
 O convidado usa o controle/teclado P1 local e joga como P2 remoto.
 O anfitrião transmite vídeo e som. Só ele precisa da ROM. Atraso depende
 da rede. Conexão WebRTC direta com STUN do Google, sem servidor TURN.

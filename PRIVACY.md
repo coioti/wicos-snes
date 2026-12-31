@@ -21,3 +21,7 @@ Em Configurações > Verificar atualizações, o app consulta api.github.com. A 
 
 Salas opcionais
 O teste, a criação e a entrada em salas enviam solicitações ao servidor escolhido. Ele recebe IPs, códigos e identificadores temporários. Após a aprovação, recebe descrições WebRTC com endereços de rede. Use um servidor de confiança. O serviço fornecido mantém salas em memória por até cinco minutos, com limpeza periódica, e limites temporários por IP. O proxy pode registrar IPs e horários. A partida e a ROM não passam pelo servidor de salas. O endereço escolhido fica nas configurações locais. Os convites manuais independem desse serviço.
+
+## Multiplayer na 0.4.6
+
+Ao abrir Jogar online, o aplicativo consulta a disponibilidade do servidor escolhido, por padrão https://sala.codexus.dev. O teste se repete a cada 30 segundos nessa tela. Durante uma partida por sala, o anfitrião prepara uma sala temporária privada e a renova para permitir a reconexão. As chaves de acesso ficam em memória. O chat, o ping e a revanche passam diretamente entre os jogadores. As últimas 60 mensagens ficam em memória durante a sessão. O aplicativo não grava o histórico em disco. O Windows registra o protocolo wicos-snes para preencher o código do convite. O jogador confirma a entrada. O link contém apenas o código e deve ser compartilhado em particular.

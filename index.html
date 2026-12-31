@@ -70,7 +70,7 @@
         <footer>
           <span id="dot"></span><i data-lucide="gamepad-2"></i
           ><span id="status">Teclado ativo</span
-          ><span class="spacer"></span>WICOS SNES 0.4.5
+          ><span class="spacer"></span>WICOS SNES 0.4.6
         </footer>
       </section>
     </main>
@@ -78,6 +78,7 @@
       <div id="screen">
         <canvas></canvas><video autoplay playsinline hidden></video>
       </div>
+      <div id="duo" hidden><button id="duoChat">Chat</button><span id="latency">Conectando…</span><button id="leaveRoom">Sair da sala</button></div>
       <div id="bar">
         <button id="exit">← Biblioteca</button><button id="pause">Pausar</button
         ><select id="slot">
@@ -102,6 +103,6 @@
     <script src="ui.js"></script>
     <script src="game.js"></script>
     <script src="online.js"></script>
-    <script src="rooms.js"></script>
+    <script src="invite.js"></script><script src="duo.js"></script><script src="rooms.js"></script>
   </body>
 </html>

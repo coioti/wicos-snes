@@ -7,6 +7,17 @@ require("fs").mkdirSync(path.join(app.getPath("appData"), "WICOS SNES"), {
 app.setPath("userData", path.join(app.getPath("appData"), "WICOS SNES"));
 app.setName("WICOS SNES");
 if (process.platform === "win32") app.setAppUserModelId("br.com.wicos.snes");
+const {parseInvite}=require("./invite");
+const invitation=args=>args.map(parseInvite).find(Boolean);
+let pendingInvite=invitation(process.argv), inviteWindow;
+app.on("second-instance",(_,args)=>{
+  const code=invitation(args);
+  if (inviteWindow && !inviteWindow.isDestroyed()){
+    if (inviteWindow.isMinimized()) inviteWindow.restore();
+    inviteWindow.focus();
+    if(code) inviteWindow.webContents.send("room-invite",code);
+  } else if(code) pendingInvite=code;
+});
 if (!app.requestSingleInstanceLock()) app.quit();
 else
   app.whenReady().then(() => {
@@ -89,6 +100,11 @@ else
     ipcMain.handle("room-signal", (event, base, data) => {
       if (event.sender !== w.webContents || event.senderFrame !== w.webContents.mainFrame) return {status:403};
       return require("./signal-client").signal(base,data);
+    });
+    w.webContents.once("did-finish-load",()=>{
+      inviteWindow=w;
+      if (pendingInvite) w.webContents.send("room-invite",pendingInvite);
+      pendingInvite=null;
     });
     w.loadFile("index.html");
   });

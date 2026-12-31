@@ -710,3 +710,26 @@ h2 {
 #new-release button { flex:1; background:#ffffff10; }
 #new-release button:first-of-type { background:var(--a); color:#101222; font-weight:bold; }
 body:has(#player:not([hidden])) #new-release,body:has(dialog[open]) #new-release { display:none; }
+.roomHealth {padding:.65em 1em;border-radius:.65em;background:#14172b;font-weight:600;color:#bcbfd5;overflow-wrap:anywhere}
+.roomHealth[data-ok=true]{color:#62e5b1;background:#10352f}
+.roomHealth[data-ok=false]{color:#ffab9d;background:#401d32}
+#duo{position:absolute;top:10px;right:12px;z-index:6;display:flex;align-items:center;gap:.6em;padding:.35em .55em;background:#101225ed;border:1px solid #544979;border-radius:12px;box-shadow:0 4px 20px #0005;font-size:clamp(12px,1vw,16px)}
+#duo button {padding:.45em .8em;border-radius:8px;background:#3c305c;color:#faf7ff}
+#latency{color:#67ecc2;font-weight:600;font-variant-numeric:tabular-nums}
+#duo #leaveRoom,#content .duoLeave{background:#462637;color:#ffbccb}
+#duo button:hover,#content .duoLeave:hover{filter:brightness(1.35)}
+#duoLog{height:clamp(140px,28vh,320px);overflow:auto;background:#0f1021;border-radius:.7em;padding:1em;user-select:text;overflow-wrap:anywhere;line-height:1.6}
+#duoLog strong{color:#c69dff}
+.duoRow{display:flex;gap:.4em;align-items:center;margin-top:.6em}
+#content .duoRow input{flex:1;min-width:0;margin:0}
+#content .duoRow button{margin:0;white-space:nowrap;font-size:.95em}
+.room-number::placeholder{font-size:.84em}
+#content .duoRow button{width:auto;flex:1}
+#content .duoRow input+button{flex:0 0 auto;width:auto;padding-inline:1.35em}
+#content .duoRow input{background:#101225;color:white;border-radius:.55em}
+#duoLog strong{letter-spacing:normal;font-size:1em}
+#duoLog div{padding:.45em .6em;background:#1e223a;border-radius:.5em;margin-bottom:.5em}
+#duoLog span{user-select:text}
+#duoLog strong::after{content:"· ";}
+#duoLog small{color:#c4bbdd}
+dialog:has(#duoLog){width:min(94vw, max(480px,46vw))}

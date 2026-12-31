@@ -1,10 +1,12 @@
 // O anfitrião roda a ROM. O convidado envia somente o estado do controle 2.
 let sendTimer;
 function disconnect() {
+  endDuo();
   stopRoom();
   clearInterval(sendTimer);
   if (peer) {
     peer.onconnectionstatechange = null;
+    for(const sender of peer.getSenders()) if(sender.track?.kind==="video")sender.track.stop();
     peer.close();
   }
   peer = channel = null;
@@ -20,6 +22,7 @@ function wire(ch, host) {
   channel = ch;
   ch.onopen = () => {
     if (channel !== ch) return;
+    const session=room;
     stopRoom();
     if (modal.open) modal.close();
     if (!host) {
@@ -38,19 +41,23 @@ function wire(ch, host) {
       ])
         by(id).hidden = true;
       sendTimer = setInterval(() => {
-        if (ch.readyState === "open" && ch.bufferedAmount < 2048)
-          ch.send(String(pad(0)));
+        if (ch.readyState === "open" && ch.bufferedAmount < 512)
+          ch.send(String(modal.open ? 0 : pad(0)));
       }, 16);
     }
+    beginDuo(ch,host,session);
     earn(6);
-    msg("Dupla conectada");
+    msg(session?.retry?"Dupla reconectada":"Dupla conectada · F2 para conversar");
   };
   ch.onmessage = (e) => {
+    if (channel!==ch)return;
     if (host && /^\d{1,4}$/.test(e.data)) remote = Number(e.data) & 4095;
+    else dataDuo(e.data);
   };
   ch.onclose = () => {
     if (channel !== ch) return;
     remote = 0;
+    if(duo)return reconnect(duo);
     if (guest) exit();
     else disconnect();
     msg("Conexão encerrada");
@@ -123,7 +130,7 @@ function manualNetwork(host) {
   const guide = node("p", host ?
     "Crie um convite para o jogador 2. Mantenha esta janela aberta." :
     "Cole o convite do anfitrião abaixo. Para hospedar, abra um jogo e clique em Online.", box);
-  node("small", "Use a versão 0.4.3 nos dois PCs. WebRTC com STUN do Google pode revelar seu IP. Troque códigos em particular.", box);
+  node("small", "Use a versão 0.4.6 nos dois PCs. WebRTC com STUN do Google pode revelar seu IP. Troque códigos em particular.", box);
   const output = node("div", "", box);
   output.hidden = true;
   node("strong", host ? "1 · Seu convite" : "2 · Sua resposta", output);
@@ -222,5 +229,5 @@ function manualNetwork(host) {
   }
 }
 modal.addEventListener("close", () => {
-  if (!modal.open && peer && channel?.readyState !== "open") disconnect();
+  if (!modal.open && peer && !duo && channel?.readyState !== "open") disconnect();
 });

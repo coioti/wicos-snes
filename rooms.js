@@ -1,6 +1,31 @@
 // Six digits identify a temporary room. Only the host can authorize sharing.
 let room = null;
-const serverUrl = () => db.roomsURL || "";
+const officialRooms="https://sala.codexus.dev";
+const serverUrl = () => db.roomsURL || officialRooms;
+let savedInvite="";
+api.onInvite?.(code=>{
+  if(!/^[1-9][0-9]{5}$/.test(code))return;
+  savedInvite=code;
+  if(!guest&&!game&&!peer&&!room&&!modal.open)network();
+  else if(document.querySelector(".room-number") && modal.open){
+    document.querySelector(".room-number").value=code;savedInvite="";
+    msg("Convite recebido. Confira e clique em Entrar em uma sala.");
+  }else msg("Convite recebido. Abra Jogar online na biblioteca.");
+});
+function healthBadge(){
+  const tag=node("div","Verificando servidor…",content,"roomHealth");
+  tag.setAttribute("role","status");
+  async function check(){
+    if(!tag.isConnected||!modal.open)return;
+    let ok=false;
+    try{ok=(await api.signal(serverUrl(),{action:"health"})).status===200;}catch{}
+    if(!tag.isConnected||!modal.open)return;
+    tag.dataset.ok=String(ok);
+    tag.textContent=(ok?"●  Online":"●  Offline")+"   ·   "+serverUrl().replace("https://","");
+    setTimeout(check,30000);
+  }
+  check();
+}
 function stopRoom() {
   const r=room;
   room=null;
@@ -9,12 +34,12 @@ function stopRoom() {
   clearTimeout(r.deadline);
   if (r.key) api.signal(r.url,{action:"close",code:r.code,key:r.key}).catch(()=>{});
 }
-modal.addEventListener("close",()=>{ if (!modal.open) stopRoom(); });
+modal.addEventListener("close",()=>{ if (!modal.open && room) { if(guest)exit();else disconnect(); } });
 function roomSettings(back) {
   panel("Servidor de salas");
   node("p","Informe o mesmo endereço HTTPS nos dois PCs. Use apenas um servidor de confiança. Ele recebe seu IP e os dados temporários de conexão.",content);
   const url=node("input","",content,"server-url");
-  url.placeholder="https://salas.exemplo.com";
+  url.placeholder=officialRooms;
   url.value=serverUrl();
   url.setAttribute("aria-label","Endereço do servidor");
   const saveButton=action("Testar e salvar",async()=>{
@@ -34,17 +59,18 @@ function roomSettings(back) {
     finally {saveButton.disabled=false;}
   });
   saveButton.className="room-primary";
+  action("Usar servidor oficial",()=>{url.value=officialRooms;saveButton.click();});
   action("← Voltar",back);
   url.focus();
 }
 function network() {
   if (channel?.readyState==="open") {
-    panel("Dupla conectada");
-    action("Encerrar sessão",()=>{disconnect();modal.close()});
+    chatPanel();
     return;
   }
   disconnect();
   panel("Jogar online");
+  healthBadge();
   const current=game;
   const config=()=>roomSettings(network);
   const box=node("div","",content,"room-options");
@@ -69,9 +95,11 @@ function network() {
   if (!current) {
     node("strong","JOGADOR 2  ·  CONVIDADO",box);
     const code=node("input","",box,"room-number");
-    code.inputMode="numeric"; code.placeholder="Código de 6 dígitos";
+    code.inputMode="numeric"; code.placeholder="6 dígitos ou link da sala";
+    code.maxLength=80;
+    if(savedInvite){code.value=savedInvite;savedInvite="";}
     code.setAttribute("aria-label",code.placeholder);
-    code.oninput=()=>{code.value=code.value.replace(/\s/g,"");};
+    code.oninput=()=>{code.value=parseInvite(code.value)||code.value.replace(/\s/g,"");};
     const enter=action("Entrar em uma sala",()=>{
       if (!serverUrl()) return config();
       if (!/^\d{6}$/.test(code.value)) {code.focus();return msg("Digite os seis números da sala.");}
@@ -83,24 +111,36 @@ function network() {
   action("Usar convite manual",()=>manualNetwork(!!game));
   node("small","Troque o código em particular. A conexão WebRTC direta pode revelar seu IP ao outro jogador. O servidor de salas e o STUN do Google recebem dados de rede.",content);
 }
-function openRoom(host, code) {
+function openRoom(host, code, retry=null) {
   panel(host?"Sua sala":"Entrar em uma sala");
-  const r=room={url:serverUrl(),code};
+  const r=room={url:retry?.url||serverUrl(),code,key:retry?.key,retry};
   const live=()=>room===r && modal.open;
   const state=node("p",host?"Criando sala…":"Buscando sala…",content);
   state.setAttribute("role","status");
   const area=node("div","",content,"room-info");
-  const cancel=action("Cancelar",()=>{disconnect();network();});
+  const cancel=action(leaveLabel(host),()=>{
+    if(guest)exit();else disconnect();
+    network();
+  });
+  cancel.className="duoLeave";
   function fail(message) {
     if (!live()) return;
-    disconnect();
+    if(guest)exit();else disconnect();
     state.textContent=message;
     area.replaceChildren();
     cancel.textContent="Voltar";
   }
   const errors={404:"Sala inexistente, encerrada ou expirada. Peça um código novo.",409:"Sala ocupada. Peça ao anfitrião para criar outra.",403:"Sessão indisponível. Crie uma nova sala.",429:"Muitas tentativas. Aguarde um minuto."};
   async function request(action,sdp) {
-    const {status,result}=await api.signal(r.url,{action,code:r.code,key:r.key,sdp});
+    let reply;
+    for(let attempt=0;attempt<5;attempt++){
+      try {reply=await api.signal(r.url,{action,code:r.code,key:r.key,sdp});}
+      catch {reply={status:0};}
+      if(!retry || !live() || (reply.status && reply.status<500))break;
+      await new Promise(done=>setTimeout(done,1500));
+      if(!live())throw Error();
+    }
+    const {status,result}=reply;
     if (status!==200) throw new CodeError(errors[status]||"Servidor indisponível. Confira sua conexão e o endereço configurado.");
     return result;
   }
@@ -115,6 +155,7 @@ function openRoom(host, code) {
   }
   async function negotiate(sdp) {
     if (!live()) return;
+    cancel.textContent=leaveLabel(host);
     state.textContent="Preparando a conexão…";
     area.replaceChildren();
     const pc=peer=new RTCPeerConnection({iceServers:[{urls:"stun:stun.l.google.com:19302"}]});
@@ -147,6 +188,7 @@ function openRoom(host, code) {
     const result=await request("poll");
     if (!live()) return;
     if (host && result.stage==="pending") {
+      if(retry)return negotiate();
       if (!/^\d{4}$/.test(result.check)) throw Error();
       state.textContent="Pedido de entrada. Confira se o jogador 2 vê a mesma identificação antes de aceitar.";
       area.replaceChildren();
@@ -166,6 +208,12 @@ function openRoom(host, code) {
   }
   r.deadline=setTimeout(()=>fail("A sala expirou. Crie uma nova sala."),300000);
   run(async()=>{
+    if(retry){
+      clearTimeout(r.deadline);
+      r.deadline=setTimeout(()=>fail("Reconexão expirada. Crie uma nova sala."),45000);
+      state.textContent="Reconectando a dupla…";
+      return poll();
+    }
     const result=await request(host?"create":"join");
     if (!/^\d{6}$/.test(result.code)||!/^[0-9a-f]{64}$/.test(result.key)) throw Error();
     r.code=result.code; r.key=result.key;
@@ -173,6 +221,12 @@ function openRoom(host, code) {
     if (host) {
       state.textContent="Envie os seis dígitos ao jogador 2. A sala expira em cinco minutos.";
       const digits=node("div",r.code,area,"room-digits");
+      const link="wicos-snes://sala/"+r.code;
+      const share=action("Copiar link",async()=>{
+        try{await navigator.clipboard.writeText(link);share.textContent="Link copiado ✓";}
+        catch{const text=node("input","",area,"server-url");text.value=link;text.readOnly=true;text.select();}
+      },area);
+      share.className="room-primary";
       const copy=action("Copiar código",async()=>{
         try {await navigator.clipboard.writeText(r.code);copy.textContent="Código copiado ✓";}
         catch { window.getSelection().selectAllChildren(digits);msg("Pressione Ctrl+C para copiar.");}

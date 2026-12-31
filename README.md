@@ -7,19 +7,19 @@
 Organize sua coleção, configure dois controles e retome a partida de onde parou.</p>
 
 <p align="center">
-  <a href="https://github.com/coioti/wicos-snes/releases/download/v0.4.5/WICOS-SNES-Setup-0.4.5.exe"><img src=".github/readme/download-pt.png" width="265" alt="Baixar para Windows"></a>
+  <a href="https://github.com/coioti/wicos-snes/releases/download/v0.4.6/WICOS-SNES-Setup-0.4.6.exe"><img src=".github/readme/download-pt.png" width="265" alt="Baixar para Windows"></a>
   <a href="https://coioti.github.io/wicos-snes/"><img src=".github/readme/site-pt.png" width="184" alt="Site oficial"></a>
 </p>
 
-<p align="center"><a href="https://coioti.github.io/wicos-snes/#trailer"><strong>▶ Assistir trailer · 44 s</strong></a> &nbsp;·&nbsp; <a href="https://github.com/coioti/wicos-snes/releases/tag/v0.4.5">v0.4.5 · Versão estável</a> &nbsp;·&nbsp; EXE · 162 MiB &nbsp;·&nbsp; <a href="https://github.com/coioti/wicos-snes/releases/download/v0.4.5/SHA256SUMS.txt">SHA-256</a> &nbsp;·&nbsp; <a href="https://coioti.github.io/wicos-snes/#help">Suporte</a> &nbsp;·&nbsp; <a href="https://coioti.github.io/wicos-snes/#donate">♡ Apoiar o projeto</a></p>
+<p align="center"><a href="https://coioti.github.io/wicos-snes/#trailer"><strong>▶ Assistir trailer · 44 s</strong></a> &nbsp;·&nbsp; <a href="https://github.com/coioti/wicos-snes/releases/tag/v0.4.6">v0.4.6 · Versão estável</a> &nbsp;·&nbsp; EXE · 162 MiB &nbsp;·&nbsp; <a href="https://github.com/coioti/wicos-snes/releases/download/v0.4.6/SHA256SUMS.txt">SHA-256</a> &nbsp;·&nbsp; <a href="https://coioti.github.io/wicos-snes/#help">Suporte</a> &nbsp;·&nbsp; <a href="https://coioti.github.io/wicos-snes/#donate">♡ Apoiar o projeto</a></p>
 
 O instalador público ainda **não tem assinatura digital**. O Windows pode exibir um alerta do SmartScreen. Veja abaixo como conferir o arquivo antes de instalar.
 
-**Atualizações na 0.4.5** · Em Configurações → Verificar atualizações, escolha Estável (padrão) ou Beta para incluir pré-lançamentos. Ative Verificar ao abrir o WICOS SNES para receber avisos no aplicativo. Clique em Ver novidades para ler as mudanças antes de baixar.
+**Atualizações na 0.4.6** · Em Configurações → Verificar atualizações, escolha Estável (padrão) ou Beta para incluir pré-lançamentos. Ative Verificar ao abrir o WICOS SNES para receber avisos no aplicativo. Clique em Ver novidades para ler as mudanças antes de baixar.
 
-**Salas online · 0.4.5** · Instale a 0.4.5 nos dois PCs. Em Configurações → Servidor de salas, salve o mesmo endereço HTTPS. Em Jogar online, o anfitrião escolhe um jogo e clica em Criar sala. O convidado digita os seis dígitos e clica em Entrar em uma sala. Confiram a identificação antes de aceitar. O servidor é para quem administra a VPS. Sem servidor configurado, use o convite manual.
+**Salas online · 0.4.6** · Instale a 0.4.6 nos dois PCs. O servidor padrão é sala.codexus.dev. Em Jogar online, escolha um jogo, clique em Criar sala e envie o link ou código ao convidado. Confiram a identificação antes de aceitar. Use F2 para conversar ou pedir revanche. O anfitrião pode fechar a sala e continuar sozinho. O servidor é para quem administra a VPS. Sem servidor configurado, use o convite manual.
 
-[Servidor de salas (ZIP)](https://github.com/coioti/wicos-snes/releases/download/v0.4.4/WICOS-SNES-0.4.4-Servidor-aaPanel.zip) · [Baixar guia aaPanel (HTML)](https://github.com/coioti/wicos-snes/releases/download/v0.4.4/WICOS-SNES-0.4.4-Guia-aaPanel.html) · [Código-fonte (ZIP)](https://github.com/coioti/wicos-snes/archive/refs/tags/v0.4.5.zip)
+[Servidor de salas (ZIP)](https://github.com/coioti/wicos-snes/releases/download/v0.4.4/WICOS-SNES-0.4.4-Servidor-aaPanel.zip) · [Baixar guia aaPanel (HTML)](https://github.com/coioti/wicos-snes/releases/download/v0.4.4/WICOS-SNES-0.4.4-Guia-aaPanel.html) · [Código-fonte (ZIP)](https://github.com/coioti/wicos-snes/archive/refs/tags/v0.4.6.zip)
 
 ![Biblioteca de Coioti com Donkey Kong Country selecionado](.github/readme/library.webp)
 
@@ -27,10 +27,10 @@ O instalador público ainda **não tem assinatura digital**. O Windows pode exib
 
 ## Da pasta à primeira partida
 
-1. **Confira o download.** Abra o PowerShell na pasta de downloads e execute o comando abaixo. Compare o resultado com o [SHA256SUMS.txt](https://github.com/coioti/wicos-snes/releases/download/v0.4.5/SHA256SUMS.txt). Se houver diferença, descarte o arquivo. O hash verifica a integridade do arquivo, mas não confirma a identidade do editor.
+1. **Confira o download.** Abra o PowerShell na pasta de downloads e execute o comando abaixo. Compare o resultado com o [SHA256SUMS.txt](https://github.com/coioti/wicos-snes/releases/download/v0.4.6/SHA256SUMS.txt). Se houver diferença, descarte o arquivo. O hash verifica a integridade do arquivo, mas não confirma a identidade do editor.
 
    ```powershell
-   Get-FileHash .\WICOS-SNES-Setup-0.4.5.exe -Algorithm SHA256
+   Get-FileHash .\WICOS-SNES-Setup-0.4.6.exe -Algorithm SHA256
    ```
 
 2. **Instale o emulador.** Execute o instalador verificado na sua conta do Windows. Abra o **WICOS SNES** pelo menu Iniciar.
