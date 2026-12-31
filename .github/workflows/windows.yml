@@ -40,7 +40,7 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: WICOS-unsigned
-          path: dist/WICOS-SNES-Setup-0.4.4.exe
+          path: dist/WICOS-SNES-Setup-0.4.5.exe
           if-no-files-found: error
           compression-level: 0
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -50,7 +50,7 @@ jobs:
           if-no-files-found: error
   sign:
     needs: build
-    if: github.event_name == 'workflow_dispatch' && inputs.sign && github.ref == 'refs/tags/v0.4.4' && github.ref_protected && vars.SIGNPATH_ENABLED == 'true'
+    if: github.event_name == 'workflow_dispatch' && inputs.sign && github.ref == 'refs/tags/v0.4.5' && github.ref_protected && vars.SIGNPATH_ENABLED == 'true'
     runs-on: windows-2025
     environment: signpath
     timeout-minutes: 75
@@ -70,17 +70,38 @@ jobs:
       - name: Conferir assinatura e versão
         shell: pwsh
         run: |
-          $file = Get-Item signed/WICOS-SNES-Setup-0.4.4.exe
+          $file = Get-Item signed/WICOS-SNES-Setup-0.4.5.exe
           $signature = Get-AuthenticodeSignature $file.FullName
           if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Subject -notmatch 'SignPath Foundation') { throw 'Assinatura inesperada' }
-          if ($file.VersionInfo.ProductVersion -ne '0.4.4.0' -or $file.VersionInfo.ProductName -ne 'WICOS SNES') { throw 'Metadados inesperados' }
+          if ($file.VersionInfo.ProductVersion -ne '0.4.5.0' -or $file.VersionInfo.ProductName -ne 'WICOS SNES') { throw 'Metadados inesperados' }
           $hash = (Get-FileHash $file.FullName -Algorithm SHA256).Hash
           "$hash  $($file.Name)" | Set-Content signed/SHA256SUMS.txt -Encoding ascii
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: WICOS-signed
           path: |
-            signed/WICOS-SNES-Setup-0.4.4.exe
+            signed/WICOS-SNES-Setup-0.4.5.exe
             signed/SHA256SUMS.txt
           if-no-files-found: error
           compression-level: 0
+
+  publish-045:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Release WICOS SNES 0.4.5 stable'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Publish verified Windows installer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run download "$GITHUB_RUN_ID" -n WICOS-unsigned -D dist
+          gh run download "$GITHUB_RUN_ID" -n WICOS-checksums -D dist
+          (cd dist && sha256sum -c SHA256SUMS.txt)
+          gh release create v0.4.5 dist/WICOS-SNES-Setup-0.4.5.exe dist/SHA256SUMS.txt --target "$GITHUB_SHA" --title "WICOS SNES 0.4.5 — Windows x64" --notes-file docs/RELEASE.md --latest

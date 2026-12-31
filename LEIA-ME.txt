@@ -1,4 +1,4 @@
-WICOS SNES 0.4.4 • Windows x64 • Pré-lançamento
+WICOS SNES 0.4.5 • Windows x64 • Pré-lançamento
 Instale pelo pacote NSIS. Abra WICOS SNES no menu Iniciar.
 Para desinstalar, use Aplicativos instalados. Os dados são preservados.
 As consultas de mídia e textos começam desativadas. Para habilitar,
@@ -97,6 +97,8 @@ podem revelar dados de rede. Use somente com pessoas de confiança.
 
 
 ATUALIZAÇÕES E APOIO
-Abra Configurações > Verificar atualizações. Para receber um aviso na próxima inicialização com atualização disponível, marque Verificar ao abrir o WICOS SNES. Quando aparecer o ponto colorido, abra Configurações > Atualizar. Salve sua partida antes de baixar. Confira o pedido de confirmação e conclua o assistente do Windows. O instalador mantém a pasta de dados.
-O aplicativo usa a versão estável marcada como mais recente no GitHub. Pré-lançamentos não são oferecidos. SHA-256 confere integridade e não substitui assinatura do editor.
+Em Configurações > Verificar atualizações, escolha o canal de atualização.
+Estável (padrão) procura a versão estável mais recente. Beta também inclui pré-lançamentos, que podem ter falhas. Voltar para Estável mantém a versão instalada.
+Marque Verificar ao abrir o WICOS SNES para receber um aviso dentro do app. Clique em Ver novidades para ler as mudanças antes de decidir se quer baixar. Salve sua partida e confirme a instalação quando estiver pronto.
+A verificação SHA-256 confere a integridade do download e não substitui a assinatura do editor.
 Em Configurações > Apoiar o projeto, confira o endereço e a rede. As doações são opcionais.

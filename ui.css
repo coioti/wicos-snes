@@ -692,3 +692,21 @@ h2 {
 #content .room-primary {background:var(--a);color:#101222;font-weight:bold}
 #content .room-primary:hover {filter:brightness(1.1)}
 #content .room-options button:not(.room-primary) {border:1px solid var(--a);color:var(--a)}
+
+#channel-info { display:block; margin:.65em 0 1em; }
+.release-notes {
+  white-space:pre-wrap; overflow-wrap:anywhere; user-select:text;
+  max-height:21vh; overflow:auto; line-height:1.45; margin:.6em 0;
+  padding:.85em; border-radius:.65em; background:var(--bg);
+}
+#new-release {
+  position:fixed; bottom:3.5vw; right:1.7vw; z-index:10;
+  background:var(--panel); color:white; border:1px solid var(--a);
+  border-radius:1vw; box-shadow:0 .8vw 3vw #0008; padding:1.2vw;
+  display:flex; flex-wrap:wrap; gap:.55vw; width:27vw;
+}
+#new-release div { width:100%; margin-bottom:.3em; }
+#new-release small { display:block; color:var(--a); margin-top:.3em; }
+#new-release button { flex:1; background:#ffffff10; }
+#new-release button:first-of-type { background:var(--a); color:#101222; font-weight:bold; }
+body:has(#player:not([hidden])) #new-release,body:has(dialog[open]) #new-release { display:none; }

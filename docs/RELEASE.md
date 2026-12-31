@@ -1,9 +1,15 @@
-# WICOS SNES 0.4.4 — pré-lançamento Windows x64
+## Português
 
-Biblioteca SFC, SMC e ZIP com bsnes, controles, saves, modo local e multiplayer experimental. Esta versão inclui salas de seis dígitos, aprovação do anfitrião e servidor configurável. Execute pelo menu Iniciar. Desinstale em Aplicativos instalados. Preserve um backup de %APPDATA%\WICOS SNES.
+- Escolha o canal em **Configurações → Verificar atualizações**. Estável é o padrão. Beta também inclui pré-lançamentos.
+- Ative **Verificar ao abrir o WICOS SNES** para receber avisos dentro do aplicativo.
+- Clique em **Ver novidades** para conferir as mudanças antes de baixar. Você pode cancelar o download e a instalação exige confirmação.
 
-**Instalador de pré-lançamento sem assinatura do WICOS.** Confira SHA256SUMS.txt antes de testar. O hash verifica a integridade do download e não autentica o editor.
+Windows x64 · Instalador sem assinatura digital. Confira o SHA-256 em SHA256SUMS.txt e faça backup de `%APPDATA%\WICOS SNES` antes de atualizar. O servidor de salas da 0.4.4 continua compatível.
 
-## Code signing policy
+## English
 
-[Política e responsáveis](../../blob/v0.4.4/CODE_SIGNING.md) · [Privacidade](../../blob/v0.4.4/PRIVACY.md) · [Licenças](../../blob/v0.4.4/THIRD_PARTY.md)
+- Choose Estável (default) or Beta in **Configurações → Verificar atualizações**. Beta includes pre-releases.
+- Enable **Verificar ao abrir o WICOS SNES** to receive in-app notifications at startup.
+- Select **Ver novidades** to review changes before downloading. Downloads can be canceled and installation requires confirmation.
+
+Windows x64 · Unsigned installer. Verify the checksum in SHA256SUMS.txt and back up `%APPDATA%\WICOS SNES` before updating. The 0.4.4 room server remains compatible.

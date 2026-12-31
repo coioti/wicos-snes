@@ -34,7 +34,7 @@ function slot(n) {
 }
 contextBridge.exposeInMainWorld("api", {
   signal: (base, data) => ipc.invoke("room-signal", base, data),
-  checkUpdate: () => ipc.invoke("update","check"),
+  checkUpdate: channel => ipc.invoke("update","check",channel === "beta" ? "beta" : "stable"),
   cancelUpdate: () => ipc.send("update-stop"),
   async downloadUpdate(progress) {
     if (active || importing) return {state:"busy"};

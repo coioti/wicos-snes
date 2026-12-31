@@ -33,3 +33,35 @@ test("download, cancellation, redirect and integrity",async t=>{
   fs.writeFileSync(file,"xyz");
   await assert.rejects(verify(file,item.hash),/hash/);
 });
+function make(version, prerelease, body="") {
+  const name="WICOS-SNES-Setup-"+version+".exe";
+  return {...release,tag_name:"v"+version,prerelease,body,assets:[{
+    ...asset,name,browser_download_url:"https://github.com/coioti/wicos-snes/releases/download/v"+version+"/"+name
+  }]};
+}
+test("Estável ignora pré-lançamentos mesmo quando a resposta da API é inesperada",async()=>{
+ const item=await latest(async url=>{
+  assert.ok(url.endsWith("/releases/latest"));
+  return Response.json(make("1.0.0",true));
+ });
+ assert.equal(item,null);
+});
+test("Beta inclui estáveis, ordena versões e exclui rascunhos e tags incompatíveis",async()=>{
+ const entries=[make("1.0.9",false),make("1.0.10",true,"### Notas\n**Tela**"),{...make("2.0.0",false),draft:true},{...release,tag_name:"nightly"}];
+ const item=await latest(async url=>{
+  assert.match(url,/releases\?per_page=100&page=1$/);
+  return Response.json(entries);
+ },"beta");
+ assert.deepEqual([item.version,item.notes,item.beta],["1.0.10","Notas\nTela",true]);
+ entries.push(make("1.1.0",false));
+ assert.equal((await latest(async()=>Response.json(entries),"beta")).beta,false);
+});
+test("Beta não troca pela mesma versão nem rebaixa a instalação",async()=>{
+ assert.equal(await latest(async()=>Response.json([make("0.4.4",false),make(require("../package.json").version,true)]),"beta"),null);
+});
+test("Beta recusa hash ausente e limita o tamanho das notas",async()=>{
+ const bad=make("2.0.0",true);
+ bad.assets[0].digest=null;
+ await assert.rejects(latest(async()=>Response.json([bad]),"beta"),/asset/);
+ assert.ok(candidate(make("2.0.0",true,"x".repeat(9000)),"beta").notes.length<=4001);
+});
