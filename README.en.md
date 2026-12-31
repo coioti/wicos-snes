@@ -11,13 +11,13 @@ Organize your collection, set up two controllers and pick up where you left off.
   <a href="https://coioti.github.io/wicos-snes/en.html"><img src=".github/readme/site-en.png" width="184" alt="Official website"></a>
 </p>
 
-<p align="center"><a href="https://github.com/coioti/wicos-snes/releases/tag/v0.4.1">v0.4.1 · Pre-release</a> &nbsp;·&nbsp; EXE · 162 MiB &nbsp;·&nbsp; <a href="https://github.com/coioti/wicos-snes/releases/download/v0.4.1/SHA256SUMS.txt">SHA-256</a> &nbsp;·&nbsp; <a href="https://coioti.github.io/wicos-snes/en.html#help">Support</a></p>
+<p align="center"><a href="https://coioti.github.io/wicos-snes/en.html#trailer"><strong>▶ Watch trailer · 44 s</strong></a> &nbsp;·&nbsp; <a href="https://github.com/coioti/wicos-snes/releases/tag/v0.4.1">v0.4.1 · Pre-release</a> &nbsp;·&nbsp; EXE · 162 MiB &nbsp;·&nbsp; <a href="https://github.com/coioti/wicos-snes/releases/download/v0.4.1/SHA256SUMS.txt">SHA-256</a> &nbsp;·&nbsp; <a href="https://coioti.github.io/wicos-snes/en.html#help">Support</a></p>
 
 The public installer is **unsigned**. Windows SmartScreen may display a warning. See the verification steps below before installing.
 
-![WICOS SNES library with the fictional game Marés de Aurora selected](.github/readme/library.webp)
+![Coioti’s library with Donkey Kong Country selected](.github/readme/library.webp)
 
-*Version 0.4.1 with fictional titles and artwork. The app interface is in Brazilian Portuguese. No games are included.*
+*Games from Coioti’s collection. The interface is in Brazilian Portuguese. No ROMs are included.*
 
 ## From a folder to your first game
 
@@ -35,7 +35,7 @@ The public installer is **unsigned**. Windows SmartScreen may display a warning.
 
 | Controls for two players | Display and library settings |
 |:---:|:---:|
-| ![Keyboard and gamepad mapping](.github/readme/controls.webp) | ![Theme, filters and online data](.github/readme/settings.webp) |
+| ![Keyboard and gamepad mapping](.github/readme/controls.webp) | ![Online cover and description settings](.github/readme/settings.webp) |
 
 - **Library.** Search by title, mark favorites and browse recent games. The local catalog works offline. To fetch covers and descriptions, open **Configurações → Dados online → Ativados**. Online lookups are off by default.
 - **Controls.** Open **Controles**, choose **Jogador 1** or **Jogador 2**, click an action and press a key or gamepad button.
