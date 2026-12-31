@@ -11,11 +11,11 @@ Organize sua coleção, configure dois controles e retome a partida de onde paro
   <a href="https://coioti.github.io/wicos-snes/"><img src=".github/readme/site-pt.png" width="184" alt="Site oficial"></a>
 </p>
 
-<p align="center"><a href="https://coioti.github.io/wicos-snes/#trailer"><strong>▶ Assistir trailer · 44 s</strong></a> &nbsp;·&nbsp; <a href="https://github.com/coioti/wicos-snes/releases/tag/v0.4.4">v0.4.4 · Pré-lançamento</a> &nbsp;·&nbsp; EXE · 162 MiB &nbsp;·&nbsp; <a href="https://github.com/coioti/wicos-snes/releases/download/v0.4.4/SHA256SUMS.txt">SHA-256</a> &nbsp;·&nbsp; <a href="https://coioti.github.io/wicos-snes/#help">Suporte</a> &nbsp;·&nbsp; <a href="https://coioti.github.io/wicos-snes/#donate">♡ Apoiar o projeto</a></p>
+<p align="center"><a href="https://coioti.github.io/wicos-snes/#trailer"><strong>▶ Assistir trailer · 44 s</strong></a> &nbsp;·&nbsp; <a href="https://github.com/coioti/wicos-snes/releases/tag/v0.4.4">v0.4.4 · Versão estável</a> &nbsp;·&nbsp; EXE · 162 MiB &nbsp;·&nbsp; <a href="https://github.com/coioti/wicos-snes/releases/download/v0.4.4/SHA256SUMS.txt">SHA-256</a> &nbsp;·&nbsp; <a href="https://coioti.github.io/wicos-snes/#help">Suporte</a> &nbsp;·&nbsp; <a href="https://coioti.github.io/wicos-snes/#donate">♡ Apoiar o projeto</a></p>
 
 O instalador público ainda **não tem assinatura digital**. O Windows pode exibir um alerta do SmartScreen. Veja abaixo como conferir o arquivo antes de instalar.
 
-**Salas online · 0.4.4** · Instale a 0.4.4 manualmente nos dois PCs. Em Configurações → Servidor de salas, salve o mesmo endereço HTTPS. Em Jogar online, o anfitrião escolhe um jogo e clica em Criar sala. O convidado digita os seis dígitos e clica em Entrar em uma sala. Confiram a identificação antes de aceitar. O servidor é para quem administra a VPS. Sem servidor configurado, use o convite manual.
+**Salas online · 0.4.4** · Instale a 0.4.4 nos dois PCs. Em Configurações → Servidor de salas, salve o mesmo endereço HTTPS. Em Jogar online, o anfitrião escolhe um jogo e clica em Criar sala. O convidado digita os seis dígitos e clica em Entrar em uma sala. Confiram a identificação antes de aceitar. O servidor é para quem administra a VPS. Sem servidor configurado, use o convite manual.
 
 [Servidor de salas (ZIP)](https://github.com/coioti/wicos-snes/releases/download/v0.4.4/WICOS-SNES-0.4.4-Servidor-aaPanel.zip) · [Baixar guia aaPanel (HTML)](https://github.com/coioti/wicos-snes/releases/download/v0.4.4/WICOS-SNES-0.4.4-Guia-aaPanel.html) · [Código-fonte (ZIP)](https://github.com/coioti/wicos-snes/archive/refs/tags/v0.4.4.zip)
 

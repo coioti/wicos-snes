@@ -11,11 +11,11 @@ Organize your collection, set up two controllers and pick up where you left off.
   <a href="https://coioti.github.io/wicos-snes/en.html"><img src=".github/readme/site-en.png" width="184" alt="Official website"></a>
 </p>
 
-<p align="center"><a href="https://coioti.github.io/wicos-snes/en.html#trailer"><strong>▶ Watch trailer · 44 s</strong></a> &nbsp;·&nbsp; <a href="https://github.com/coioti/wicos-snes/releases/tag/v0.4.4">v0.4.4 · Pre-release</a> &nbsp;·&nbsp; EXE · 162 MiB &nbsp;·&nbsp; <a href="https://github.com/coioti/wicos-snes/releases/download/v0.4.4/SHA256SUMS.txt">SHA-256</a> &nbsp;·&nbsp; <a href="https://coioti.github.io/wicos-snes/en.html#help">Support</a> &nbsp;·&nbsp; <a href="https://coioti.github.io/wicos-snes/en.html#donate">♡ Support the project</a></p>
+<p align="center"><a href="https://coioti.github.io/wicos-snes/en.html#trailer"><strong>▶ Watch trailer · 44 s</strong></a> &nbsp;·&nbsp; <a href="https://github.com/coioti/wicos-snes/releases/tag/v0.4.4">v0.4.4 · Stable release</a> &nbsp;·&nbsp; EXE · 162 MiB &nbsp;·&nbsp; <a href="https://github.com/coioti/wicos-snes/releases/download/v0.4.4/SHA256SUMS.txt">SHA-256</a> &nbsp;·&nbsp; <a href="https://coioti.github.io/wicos-snes/en.html#help">Support</a> &nbsp;·&nbsp; <a href="https://coioti.github.io/wicos-snes/en.html#donate">♡ Support the project</a></p>
 
 The public installer is **unsigned**. Windows SmartScreen may display a warning. See the verification steps below before installing.
 
-**Online rooms · 0.4.4** · Install 0.4.4 manually on both PCs. In Configurações → Servidor de salas, save the same HTTPS address. In Jogar online, the host selects a game and clicks Criar sala. The guest enters the six digits and clicks Entrar em uma sala. Compare the identifiers before accepting. Only the VPS administrator needs the server package. Without a configured server, use a manual invitation.
+**Online rooms · 0.4.4** · Install 0.4.4 on both PCs. In Configurações → Servidor de salas, save the same HTTPS address. In Jogar online, the host selects a game and clicks Criar sala. The guest enters the six digits and clicks Entrar em uma sala. Compare the identifiers before accepting. Only the VPS administrator needs the server package. Without a configured server, use a manual invitation.
 
 [Room server (ZIP)](https://github.com/coioti/wicos-snes/releases/download/v0.4.4/WICOS-SNES-0.4.4-Servidor-aaPanel.zip) · [Download aaPanel guide (HTML, PT-BR)](https://github.com/coioti/wicos-snes/releases/download/v0.4.4/WICOS-SNES-0.4.4-Guia-aaPanel.html) · [Source code (ZIP)](https://github.com/coioti/wicos-snes/archive/refs/tags/v0.4.4.zip)
 
