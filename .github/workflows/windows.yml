@@ -84,24 +84,3 @@ jobs:
             signed/SHA256SUMS.txt
           if-no-files-found: error
           compression-level: 0
-
-  publish-046:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Release WICOS SNES 0.4.6 stable'
-    needs: build
-    runs-on: ubuntu-24.04
-    permissions:
-      actions: read
-      contents: write
-    steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
-        with:
-          persist-credentials: false
-      - name: Publish verified Windows installer
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          gh run download "$GITHUB_RUN_ID" -n WICOS-unsigned -D dist
-          gh run download "$GITHUB_RUN_ID" -n WICOS-checksums -D dist
-          (cd dist && sha256sum -c SHA256SUMS.txt)
-          gh release create v0.4.6 dist/WICOS-SNES-Setup-0.4.6.exe dist/SHA256SUMS.txt --target "$GITHUB_SHA" --title "WICOS SNES 0.4.6 — Windows x64" --notes-file docs/RELEASE.md --latest
