@@ -1,20 +1,60 @@
-# WICOS SNES
+<p align="center">
+  <a href="https://coioti.github.io/wicos-snes/"><img src=".github/readme/banner.png" alt="WICOS SNES" width="100%"></a>
+</p>
+<p align="center"><strong>Português (Brasil)</strong> · <a href="README.en.md">English</a></p>
 
-Emulador e biblioteca de jogos para Windows x64 com interface em português, Electron e núcleo bsnes. Projeto independente de Coioti. Nenhuma ROM comercial é distribuída.
+<p align="center"><strong>Emulador de Super Nintendo para Windows x64</strong><br>
+Organize sua coleção, configure dois controles e retome a partida de onde parou.</p>
 
-**0.4.1 em validação.** O projeto ainda não tem aprovação da SignPath Foundation. Os instaladores de teste são distribuídos sem assinatura do WICOS.
+<p align="center">
+  <a href="https://github.com/coioti/wicos-snes/releases/download/v0.4.1/WICOS-SNES-Setup-0.4.1.exe"><img src=".github/readme/download-pt.png" width="265" alt="Baixar para Windows"></a>
+  <a href="https://coioti.github.io/wicos-snes/"><img src=".github/readme/site-pt.png" width="184" alt="Site oficial"></a>
+</p>
 
-## Recursos
+<p align="center"><a href="https://github.com/coioti/wicos-snes/releases/tag/v0.4.1">v0.4.1 · Pré-lançamento</a> &nbsp;·&nbsp; EXE · 162 MiB &nbsp;·&nbsp; <a href="https://github.com/coioti/wicos-snes/releases/download/v0.4.1/SHA256SUMS.txt">SHA-256</a> &nbsp;·&nbsp; <a href="https://coioti.github.io/wicos-snes/#help">Suporte</a></p>
 
-Importe arquivos SFC, SMC e ZIP ou uma pasta com subpastas. A biblioteca identifica jogos, elimina cópias idênticas, mantém favoritos e oferece três slots manuais, estado automático, retrocesso, filtros e controles remapeáveis. O multiplayer WebRTC é experimental. Consulte o [manual](LEIA-ME.txt).
+O instalador público ainda **não tem assinatura digital**. O Windows pode exibir um alerta do SmartScreen. Veja abaixo como conferir o arquivo antes de instalar.
 
-## Instalar e remover
+![Biblioteca do WICOS SNES com o jogo fictício Marés de Aurora selecionado](.github/readme/library.webp)
 
-Quando houver uma versão publicada, escolha Releases neste repositório e confira SHA256SUMS.txt. A instalação por usuário cria um atalho no menu Iniciar. Para remover, use Aplicativos instalados no Windows. Os dados em `%APPDATA%\WICOS SNES` são preservados. Faça backup antes de trocar de versão. Em Configurações > Dados online você pode permitir a busca automática de capas e descrições. Leia a [política de privacidade](PRIVACY.md).
+*Interface da versão 0.4.1 com capas e títulos fictícios. O emulador não inclui jogos.*
 
-## Compilar
+## Da pasta à primeira partida
 
-Use Ubuntu 24.04 ou Debian 13 x64, inclusive pelo WSL, com Node.js 24 e npm. Execute na raiz do repositório.
+1. **Confira o download.** Abra o PowerShell na pasta de downloads e execute o comando abaixo. Compare o resultado com o [SHA256SUMS.txt](https://github.com/coioti/wicos-snes/releases/download/v0.4.1/SHA256SUMS.txt). Se houver diferença, descarte o arquivo. O hash verifica a integridade do arquivo, mas não confirma a identidade do editor.
+
+   ```powershell
+   Get-FileHash .\WICOS-SNES-Setup-0.4.1.exe -Algorithm SHA256
+   ```
+
+2. **Instale o emulador.** Execute o instalador verificado na sua conta do Windows. Abra o **WICOS SNES** pelo menu Iniciar.
+3. **Importe os jogos.** Escolha **Adicionar ROM** para abrir um arquivo SFC, SMC ou ZIP ou use **Adicionar pasta** para importar uma coleção. O WICOS percorre as subpastas, ignora cópias idênticas e preserva os originais. Use apenas jogos que você tenha direito de usar.
+4. **Comece a jogar.** Selecione uma capa e clique em **Jogar** para começar ou em **Continuar** para retomar o salvamento automático.
+
+## Conheça o emulador
+
+| Controles para dois jogadores | Configurações de imagem e biblioteca |
+|:---:|:---:|
+| ![Mapeamento do teclado e do controle](.github/readme/controls.webp) | ![Tema, filtros e dados online](.github/readme/settings.webp) |
+
+- **Biblioteca.** Pesquise por título, marque favoritos e veja os jogos recentes. O catálogo local funciona offline. Para buscar capas e descrições, abra **Configurações → Dados online → Ativados**. A opção vem desativada.
+- **Controles.** Abra **Controles**, escolha **Jogador 1** ou **Jogador 2**, clique no comando e pressione uma tecla ou um botão do controle.
+- **Salvamentos.** Cada jogo tem três espaços manuais e um salvamento automático. Rebobine para tentar um salto de novo ou acelere uma cena conhecida.
+- **Modo online experimental.** O anfitrião transmite vídeo e som por WebRTC. Compartilhe os códigos de convite em particular com pessoas de confiança. Algumas redes impedem conexões diretas.
+
+## Atalhos do teclado
+
+| Salvar | Carregar | Pausar | Rebobinar | Acelerar | Tela cheia | Biblioteca |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| `F5` | `F8` | `Espaço` | `R` | `Tab` | `F11` | `Esc` |
+
+## Backup e atualizações
+
+Feche o emulador e faça uma cópia da pasta `%APPDATA%\WICOS SNES` antes de atualizar. Os estados salvos podem depender da versão do bsnes. A desinstalação em **Configurações do Windows → Aplicativos → Aplicativos instalados** preserva os dados.
+
+## Compilar a partir do código-fonte
+
+O WICOS SNES usa Electron e o núcleo bsnes. No Ubuntu 24.04 ou Debian 13 x64, inclusive pelo WSL, instale Node.js 24 e npm. Na raiz do repositório, execute os comandos abaixo.
 
 ```bash
 sudo apt-get update
@@ -24,10 +64,16 @@ npm test
 npm run build
 ```
 
-O instalador e seu SHA-256 ficam em `dist/`. O processo verifica os downloads de Electron e bsnes, compila a DLL e o iniciador e cria o instalador NSIS. Cada execução usa uma pasta nova em build. Não há garantia de binários idênticos entre versões das ferramentas.
+A compilação verifica os downloads do Electron e do bsnes, compila o núcleo e o iniciador e gera o instalador NSIS e o SHA-256 em `dist/`. Cada execução usa uma pasta nova em `build/`. Versões diferentes das ferramentas podem gerar binários diferentes.
+
+## Suporte e contribuições
+
+[Perguntas frequentes](https://coioti.github.io/wicos-snes/#help) · [Manual](LEIA-ME.txt) · [Relatar um problema](https://github.com/coioti/wicos-snes/issues/new) · [Como contribuir](CONTRIBUTING.md)
 
 ## Code signing policy
 
-[Política de assinatura e responsáveis](CODE_SIGNING.md) · [Segurança](SECURITY.md) · [Contribuições](CONTRIBUTING.md) · [Licenças](THIRD_PARTY.md)
+[Política de assinatura e responsáveis](CODE_SIGNING.md) · [Segurança](SECURITY.md) · [Privacidade](PRIVACY.md) · [Guia de publicação](docs/PUBLICAR.md)
 
-[Como publicar no GitHub e solicitar avaliação](docs/PUBLICAR.md). Código sob [GPL-3.0-or-later](LICENSE).
+---
+
+Projeto independente de Coioti, sem vínculo com a Nintendo. [GPL-3.0-or-later](LICENSE) · [Créditos e licenças de terceiros](THIRD_PARTY.md)

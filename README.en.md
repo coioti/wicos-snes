@@ -1,0 +1,79 @@
+<p align="center">
+  <a href="https://coioti.github.io/wicos-snes/en.html"><img src=".github/readme/banner.png" alt="WICOS SNES" width="100%"></a>
+</p>
+<p align="center"><a href="README.md">Português (Brasil)</a> · <strong>English</strong></p>
+
+<p align="center"><strong>Super Nintendo emulator for Windows x64</strong><br>
+Organize your collection, set up two controllers and pick up where you left off.</p>
+
+<p align="center">
+  <a href="https://github.com/coioti/wicos-snes/releases/download/v0.4.1/WICOS-SNES-Setup-0.4.1.exe"><img src=".github/readme/download-en.png" width="265" alt="Download for Windows"></a>
+  <a href="https://coioti.github.io/wicos-snes/en.html"><img src=".github/readme/site-en.png" width="184" alt="Official website"></a>
+</p>
+
+<p align="center"><a href="https://github.com/coioti/wicos-snes/releases/tag/v0.4.1">v0.4.1 · Pre-release</a> &nbsp;·&nbsp; EXE · 162 MiB &nbsp;·&nbsp; <a href="https://github.com/coioti/wicos-snes/releases/download/v0.4.1/SHA256SUMS.txt">SHA-256</a> &nbsp;·&nbsp; <a href="https://coioti.github.io/wicos-snes/en.html#help">Support</a></p>
+
+The public installer is **unsigned**. Windows SmartScreen may display a warning. See the verification steps below before installing.
+
+![WICOS SNES library with the fictional game Marés de Aurora selected](.github/readme/library.webp)
+
+*Version 0.4.1 with fictional titles and artwork. The app interface is in Brazilian Portuguese. No games are included.*
+
+## From a folder to your first game
+
+1. **Verify the download.** Open PowerShell in your Downloads folder and run the command below. Compare the result with [SHA256SUMS.txt](https://github.com/coioti/wicos-snes/releases/download/v0.4.1/SHA256SUMS.txt). If they differ, discard the file. A matching hash checks integrity but does not verify the publisher.
+
+   ```powershell
+   Get-FileHash .\WICOS-SNES-Setup-0.4.1.exe -Algorithm SHA256
+   ```
+
+2. **Install the emulator.** Run the verified installer for your Windows account. Open **WICOS SNES** from the Start menu.
+3. **Import your games.** Choose **Adicionar ROM** for an SFC, SMC or ZIP file, or **Adicionar pasta** for an entire folder. WICOS scans subfolders, skips identical copies and leaves your originals untouched. Only use games you have the right to play.
+4. **Start playing.** Select a cover and click **Jogar** to start or **Continuar** to resume the automatic save.
+
+## Explore the emulator
+
+| Controls for two players | Display and library settings |
+|:---:|:---:|
+| ![Keyboard and gamepad mapping](.github/readme/controls.webp) | ![Theme, filters and online data](.github/readme/settings.webp) |
+
+- **Library.** Search by title, mark favorites and browse recent games. The local catalog works offline. To fetch covers and descriptions, open **Configurações → Dados online → Ativados**. Online lookups are off by default.
+- **Controls.** Open **Controles**, choose **Jogador 1** or **Jogador 2**, click an action and press a key or gamepad button.
+- **Saves.** Each game has three manual slots and an automatic save. Rewind to retry a tricky jump or fast-forward through a familiar scene.
+- **Online play (experimental).** The host streams video and audio over WebRTC. Share invitation codes privately with trusted players. Some networks block direct connections.
+
+## Keyboard shortcuts
+
+| Save | Load | Pause | Rewind | Fast-forward | Full screen | Library |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| `F5` | `F8` | `Space` | `R` | `Tab` | `F11` | `Esc` |
+
+## Backups and updates
+
+Close the emulator and back up `%APPDATA%\WICOS SNES` before upgrading. Save states can depend on the bsnes version. Uninstalling through **Windows Settings → Apps → Installed apps** leaves your data in place.
+
+## Build from source
+
+WICOS SNES uses Electron and the bsnes core. On Ubuntu 24.04 or Debian 13 x64, including WSL, install Node.js 24 and npm, then run these commands from the repository root.
+
+```bash
+sudo apt-get update
+sudo apt-get install -y make g++-mingw-w64-x86-64-posix binutils-mingw-w64-x86-64 nsis curl unzip python3
+npm ci --ignore-scripts
+npm test
+npm run build
+```
+
+The build verifies the Electron and bsnes downloads, compiles the core and launcher, and writes the NSIS installer and SHA-256 checksum to `dist/`. Each run uses a fresh folder under `build/`. Toolchain versions can affect the resulting binaries.
+
+## Support and contributions
+
+[Frequently asked questions](https://coioti.github.io/wicos-snes/en.html#help) · [Manual in Portuguese](LEIA-ME.txt) · [Report an issue](https://github.com/coioti/wicos-snes/issues/new) · [Contributing](CONTRIBUTING.md)
+
+## Code signing policy
+
+[Signing policy and maintainers](CODE_SIGNING.md) · [Security](SECURITY.md) · [Privacy](PRIVACY.md) · [Release guide](docs/PUBLICAR.md)
+
+---
+
+An independent project by Coioti, unaffiliated with Nintendo. [GPL-3.0-or-later](LICENSE) · [Third-party notices](THIRD_PARTY.md)
