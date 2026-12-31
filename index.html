@@ -1,104 +1,28 @@
 <!doctype html>
-<html lang="pt-BR">
-  <head>
-    <meta charset="utf-8" />
-    <meta
-      http-equiv="Content-Security-Policy"
-      content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; object-src 'none'; base-uri 'none'"
-    />
-    <title>WICOS SNES</title>
-    <link rel="stylesheet" href="ui.css" />
-  </head>
-  <body>
-    <header>
-      <div class="brand"><img src="assets/wicos.png" alt="" />WICOS SNES</div>
-      <span></span><button id="min">—</button><button id="max">□</button
-      ><button id="quit">×</button>
-    </header>
-    <main>
-      <aside>
-        <nav></nav>
-        <div class="spacer"></div>
-        <button id="controls"><i data-lucide="gamepad-2"></i>Controles</button
-        ><button id="settings">
-          <i data-lucide="settings"></i>Configurações
-        </button>
-        <div class="profile">
-          <div class="face"></div>
-          Coioti
-        </div>
-      </aside>
-      <section>
-        <article>
-          <div class="row">
-            <h1 id="title">Minha biblioteca</h1>
-            <label
-              ><i data-lucide="search"></i
-              ><input id="search" placeholder="Buscar jogo" /></label
-            ><button class="border" id="add">＋ Adicionar ROM</button
-            ><button class="border" id="folder">
-              <i data-lucide="folder-plus"></i>Adicionar pasta
-            </button>
-          </div>
-          <div id="scan" hidden>
-            <span id="scanText"></span><button id="cancelScan">Parar</button>
-          </div>
-          <div id="hero">
-            <div id="art"></div>
-            <div class="copy">
-              <strong id="eyebrow"></strong>
-              <h2></h2>
-              <div id="subtitle"></div>
-              <div id="blurb"></div>
-              <div id="credits"></div>
-              <div class="actions">
-                <button class="primary" id="play"></button
-                ><button class="border" id="fav" aria-label="Favoritar"></button
-                ><button class="border" id="details">Detalhes</button
-                ><button id="source" hidden>Wikipédia ↗</button>
-              </div>
-            </div>
-          </div>
-          <div class="row">
-            <h3>Todos os jogos</h3>
-            <button id="progress"></button>
-            <button id="grid"><i data-lucide="layout-grid"></i></button
-            ><button id="list"><i data-lucide="list"></i></button>
-          </div>
-          <div id="cards"></div>
-        </article>
-        <footer>
-          <span id="dot"></span><i data-lucide="gamepad-2"></i
-          ><span id="status">Teclado ativo</span
-          ><span class="spacer"></span>WICOS SNES 0.4.1
-        </footer>
-      </section>
-    </main>
-    <div id="player" hidden>
-      <div id="screen">
-        <canvas></canvas><video autoplay playsinline hidden></video>
-      </div>
-      <div id="bar">
-        <button id="exit">← Biblioteca</button><button id="pause">Pausar</button
-        ><select id="slot">
-          <option value="1">Slot 1</option>
-          <option value="2">Slot 2</option>
-          <option value="3">Slot 3</option></select
-        ><button id="save">Salvar</button><button id="restore">Carregar</button
-        ><button id="back">◀◀ R</button><button id="fast">2× Tab</button
-        ><button id="online">Online</button><button id="filter">CRT</button
-        ><button id="full">⛶ F11</button>
-      </div>
-    </div>
-    <dialog>
-      <form method="dialog"><button>×</button></form>
-      <h3 id="heading"></h3>
-      <div id="content"></div>
-    </dialog>
-    <div id="toast" hidden></div>
-    <script src="node_modules/lucide/dist/umd/lucide.min.js"></script>
-    <script src="ui.js"></script>
-    <script src="game.js"></script>
-    <script src="online.js"></script>
-  </body>
-</html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WICOS SNES — Emulador de Super Nintendo para Windows</title>
+<meta name="description" content="Emule o Super Nintendo no Windows com sua própria biblioteca, controles personalizáveis e saves rápidos."><meta name="theme-color" content="#090818"><meta property="og:title" content="WICOS SNES — Emulador de Super Nintendo para Windows"><meta property="og:description" content="Emule o Super Nintendo no Windows com sua própria biblioteca, controles personalizáveis e saves rápidos."><meta property="og:image" content="https://coioti.github.io/wicos-snes/library.webp"><link rel="alternate" hreflang="pt-BR" href="https://coioti.github.io/wicos-snes/"><link rel="alternate" hreflang="en" href="https://coioti.github.io/wicos-snes/en.html"><link rel="icon" href="icon.png"><link rel="stylesheet" href="style.css"></head>
+<body><header><a class="brand" href="#top"><img src="icon.png" alt=""><b>WICOS <span>SNES</span></b></a>
+<nav><a href="#gallery">Imagens</a><a href="#features">Recursos</a><a href="#help">Suporte</a><a href="https://github.com/coioti/wicos-snes">GitHub ↗</a></nav>
+<div class="langs"><a href="./" lang="pt-BR" aria-label="Português" aria-current="page">PT</a><a href="en.html" lang="en" aria-label="English" >EN</a></div></header>
+<main id="top"><section class="hero"><div class="kicker"><span class="dot"></span>v0.4.1 &nbsp; / &nbsp; Pré-lançamento</div>
+<h1>Seus clássicos, <em>de volta.</em></h1>
+<p class="lead">Emule o Super Nintendo no Windows com sua própria biblioteca, controles personalizáveis e saves rápidos.</p><div class="buttons"><a class="cta" href="https://github.com/coioti/wicos-snes/releases/download/v0.4.1/WICOS-SNES-Setup-0.4.1.exe"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Baixar para Windows</a>
+<a class="cta ghost" href="https://github.com/coioti/wicos-snes/releases/tag/v0.4.1">Ver versão ↗</a></div>
+<small class="warn">x64 · 162 MiB · Sem assinatura · <a href="#q1">Verificar SHA-256</a></small>
+<figure id="gallery"><button class="screen" aria-label="Ampliar imagem"><img src="library.webp" alt="Biblioteca · WICOS SNES" width="1440" style="height:auto;aspect-ratio:16/9"><span class="zoom"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"/></svg></span></button>
+<figcaption><div class="tabs"><button data-src="library.webp" aria-pressed="true">Biblioteca</button><button data-src="controls.webp" aria-pressed="false">Controles</button><button data-src="settings.webp" aria-pressed="false">Configurações</button></div><small>Interface da versão 0.4.1 com jogos e capas fictícios. Nenhuma ROM incluída.</small></figcaption></figure></section>
+<section class="wrap" id="features"><h2>Jogue do seu jeito.</h2><div class="grid"><article><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h6l2 3h10v12H3zM8 14h8m-4-4v8"/></svg><h3>Uma pasta, uma coleção</h3><p>Importe arquivos SFC, SMC e ZIP de uma só vez. O WICOS percorre as subpastas e ignora cópias idênticas.</p></article><article><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7m2-4v6l4 2"/></svg><h3>Volte à última jogada</h3><p>Segure R para rebobinar. Use os três espaços de salvamento manual para guardar momentos diferentes da partida.</p></article><article><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h8q4 0 5 6l1 5q0 5-6-1H8q-6 6-6 1l1-5q1-6 5-6M6 11h4m-2-2v4m7-1h.1M18 10h.1"/></svg><h3>Dois jogadores, dois perfis</h3><p>Mapeie teclado e controle para cada jogador. Ajuste o filtro de imagem e use F11 para jogar em tela cheia.</p></article></div></section>
+<section class="wrap" id="help"><h2>Suporte</h2><details id="q0"><summary>Como instalar no Windows?</summary><p>Baixe o instalador x64 e verifique o arquivo antes de executar. A instalação cria um atalho no menu Iniciar. Se estiver atualizando, faça uma cópia dos seus dados primeiro.</p></details><details id="q1"><summary>Por que aparece o aviso do SmartScreen?</summary><p>Este pré-lançamento não tem assinatura digital. Na pasta do download, abra o PowerShell e execute <code>Get-FileHash .&#92;WICOS-SNES-Setup-0.4.1.exe -Algorithm SHA256</code>. Compare o resultado com o <a href="https://github.com/coioti/wicos-snes/releases/download/v0.4.1/SHA256SUMS.txt">SHA256SUMS.txt</a>. Se for diferente, não execute. O hash verifica a integridade do arquivo, sem confirmar a identidade do editor. Mantenha as proteções do Windows ativas.</p></details><details id="q2"><summary>O WICOS vem com jogos?</summary><p>Nenhum jogo acompanha o emulador. Use apenas ROMs que você tenha direito de usar. Clique em Adicionar ROM ou Adicionar pasta, selecione uma capa e escolha Jogar.</p></details><details id="q3"><summary>Como ativar as capas e descrições?</summary><p>Em Configurações, mude Dados online para Ativados. Essa busca é opcional e começa desligada. Você também pode jogar offline.</p></details><details id="q4"><summary>Como salvar e continuar?</summary><p>Use F5 para salvar e F8 para carregar. Antes de reinstalar, feche o emulador e faça backup da pasta <code>%APPDATA%&#92;WICOS SNES</code>.</p></details><details id="q5"><summary>Como configurar o controle?</summary><p>Abra Controles, selecione Jogador 1 ou Jogador 2, clique no comando e pressione o botão desejado. Esc cancela o mapeamento.</p></details><p>Ainda precisa de ajuda? <a href="https://github.com/coioti/wicos-snes/issues/new">Abra um chamado no GitHub ↗</a> · <a href="https://github.com/coioti/wicos-snes/blob/v0.4.1/LEIA-ME.txt">Manual</a></p></section></main>
+<footer><div>WICOS SNES · Coioti · bsnes<br><small>Projeto independente, sem vínculo com a Nintendo.</small></div><div class="links"><a href="https://github.com/coioti/wicos-snes/blob/v0.4.1/PRIVACY.md">Privacidade</a><a href="https://github.com/coioti/wicos-snes/blob/v0.4.1/LICENSE">GPLv3+</a><a href="https://github.com/coioti/wicos-snes/blob/v0.4.1/THIRD_PARTY.md">Créditos</a></div></footer>
+<dialog aria-label="WICOS SNES"><button>Fechar ×</button><img alt=""></dialog>
+<script>
+const $=s=>document.querySelector(s),photo=$('.screen img'),box=$('dialog');
+document.querySelectorAll('.tabs button').forEach(btn=>btn.onclick=()=>{
+ $('.tabs [aria-pressed=true]').setAttribute('aria-pressed','false');
+ btn.setAttribute('aria-pressed','true');photo.src=btn.dataset.src;photo.alt=btn.textContent+' · WICOS SNES';
+});
+$('.screen').onclick=()=>{ $('dialog img').src=photo.src;$('dialog img').alt=photo.alt;box.showModal() };
+box.onclick=()=>box.close();
+function showHelp(){if(location.hash==='#q1')$('#q1').open=true}
+window.addEventListener('hashchange',showHelp);$('.warn a').onclick=()=>$('#q1').open=true;showHelp();
+</script></body></html>
