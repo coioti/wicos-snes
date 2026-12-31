@@ -11,7 +11,7 @@ Organize your collection, set up two controllers and pick up where you left off.
   <a href="https://coioti.github.io/wicos-snes/en.html"><img src=".github/readme/site-en.png" width="184" alt="Official website"></a>
 </p>
 
-<p align="center"><a href="https://coioti.github.io/wicos-snes/en.html#trailer"><strong>▶ Watch trailer · 44 s</strong></a> &nbsp;·&nbsp; <a href="https://github.com/coioti/wicos-snes/releases/tag/v0.4.1">v0.4.1 · Pre-release</a> &nbsp;·&nbsp; EXE · 162 MiB &nbsp;·&nbsp; <a href="https://github.com/coioti/wicos-snes/releases/download/v0.4.1/SHA256SUMS.txt">SHA-256</a> &nbsp;·&nbsp; <a href="https://coioti.github.io/wicos-snes/en.html#help">Support</a></p>
+<p align="center"><a href="https://coioti.github.io/wicos-snes/en.html#trailer"><strong>▶ Watch trailer · 44 s</strong></a> &nbsp;·&nbsp; <a href="https://github.com/coioti/wicos-snes/releases/tag/v0.4.1">v0.4.1 · Pre-release</a> &nbsp;·&nbsp; EXE · 162 MiB &nbsp;·&nbsp; <a href="https://github.com/coioti/wicos-snes/releases/download/v0.4.1/SHA256SUMS.txt">SHA-256</a> &nbsp;·&nbsp; <a href="https://coioti.github.io/wicos-snes/en.html#help">Support</a> &nbsp;·&nbsp; <a href="https://coioti.github.io/wicos-snes/en.html#donate">♡ Support the project</a></p>
 
 The public installer is **unsigned**. Windows SmartScreen may display a warning. See the verification steps below before installing.
 

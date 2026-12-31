@@ -11,7 +11,7 @@ Organize sua coleção, configure dois controles e retome a partida de onde paro
   <a href="https://coioti.github.io/wicos-snes/"><img src=".github/readme/site-pt.png" width="184" alt="Site oficial"></a>
 </p>
 
-<p align="center"><a href="https://coioti.github.io/wicos-snes/#trailer"><strong>▶ Assistir trailer · 44 s</strong></a> &nbsp;·&nbsp; <a href="https://github.com/coioti/wicos-snes/releases/tag/v0.4.1">v0.4.1 · Pré-lançamento</a> &nbsp;·&nbsp; EXE · 162 MiB &nbsp;·&nbsp; <a href="https://github.com/coioti/wicos-snes/releases/download/v0.4.1/SHA256SUMS.txt">SHA-256</a> &nbsp;·&nbsp; <a href="https://coioti.github.io/wicos-snes/#help">Suporte</a></p>
+<p align="center"><a href="https://coioti.github.io/wicos-snes/#trailer"><strong>▶ Assistir trailer · 44 s</strong></a> &nbsp;·&nbsp; <a href="https://github.com/coioti/wicos-snes/releases/tag/v0.4.1">v0.4.1 · Pré-lançamento</a> &nbsp;·&nbsp; EXE · 162 MiB &nbsp;·&nbsp; <a href="https://github.com/coioti/wicos-snes/releases/download/v0.4.1/SHA256SUMS.txt">SHA-256</a> &nbsp;·&nbsp; <a href="https://coioti.github.io/wicos-snes/#help">Suporte</a> &nbsp;·&nbsp; <a href="https://coioti.github.io/wicos-snes/#donate">♡ Apoiar o projeto</a></p>
 
 O instalador público ainda **não tem assinatura digital**. O Windows pode exibir um alerta do SmartScreen. Veja abaixo como conferir o arquivo antes de instalar.
 
