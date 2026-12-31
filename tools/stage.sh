@@ -20,4 +20,4 @@ x86_64-w64-mingw32-g++-posix -std=c++17 -municode -mwindows -static -s tools/lau
 python3 tools/manifest.py "$stage" > "$work/remove.nsh"
 python3 -c 'import pathlib,sys; pathlib.Path(sys.argv[1]).write_text(pathlib.Path("PRIVACY.md").read_text().replace("\n","\r\n"),encoding="utf-16")' "$work/privacy.txt"
 makensis -V2 -NOCD "-DSTAGE=$stage" "-DWORK=$work" tools/installer.nsi
-(cd dist && sha256sum WICOS-SNES-Setup-0.4.2.exe > SHA256SUMS.txt)
+(cd dist && sha256sum WICOS-SNES-Setup-0.4.3.exe > SHA256SUMS.txt)

@@ -679,3 +679,8 @@ h2 {
 #update-status { color: var(--a); font-weight: bold; }
 #update-actions progress { width: 100%; accent-color: var(--a); }
 #update-actions small { display: block; margin-bottom: .65em; }
+.net-panel strong { display:block; margin:.85em 0 .35em; color:var(--a); }
+.net-panel textarea { font: .95em monospace; height: 3.6em; resize:vertical; }
+.net-panel textarea[readonly] { height: 2.6em; color:#c3c6da; }
+#content .net-panel > div button { background:var(--a); color:#101222; font-weight:bold; }
+#content #notice { color:#ffcf92; user-select:text; }

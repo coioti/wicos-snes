@@ -1,4 +1,4 @@
-WICOS SNES 0.4.2 • Windows x64 • Pré-lançamento
+WICOS SNES 0.4.3 • Windows x64 • Pré-lançamento
 Instale pelo pacote NSIS. Abra WICOS SNES no menu Iniciar.
 Para desinstalar, use Aplicativos instalados. Os dados são preservados.
 As consultas de mídia e textos começam desativadas. Para habilitar,
@@ -78,11 +78,12 @@ antes do ajuste à janela. A resolução interna do SNES é preservada.
 O filtro CRT é aplicado na tela local. As sete conquistas são do aplicativo.
 
 ONLINE EXPERIMENTAL
+Use 0.4.3 nos dois PCs para códigos compactos. WICOS-CONVITE vai para o jogador 2. WICOS-RESPOSTA volta para o anfitrião. Não reutilize códigos antigos.
 1. O anfitrião abre um jogo para dois e clica em Online > Criar convite.
-2. Use Ctrl+C para copiar o código selecionado e envie em particular.
+2. Clique em Copiar convite e envie em particular.
 3. No outro PC, o convidado abre Jogar online, cola o convite e escolhe
-   Gerar resposta. Copia o código gerado e devolve ao anfitrião.
-4. O anfitrião cola a resposta no campo superior e clica em Conectar.
+   Gerar resposta. Clica em Copiar resposta e devolve ao anfitrião.
+4. O anfitrião cola a resposta no campo Resposta do convidado e clica em Conectar.
    Mantenham os diálogos abertos até a conexão. Para recomeçar, fechem
    o diálogo e gerem códigos novos.
 O convidado usa o controle/teclado P1 local e joga como P2 remoto.
