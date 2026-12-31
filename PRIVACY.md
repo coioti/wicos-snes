@@ -1,0 +1,17 @@
+# Privacidade do WICOS SNES
+
+O aplicativo funciona com o catálogo local. As consultas de mídia e descrições começam desativadas. Em Configurações > Dados online, escolha Ativados ou Desativados. Desativar impede novas consultas automáticas. Transferências iniciadas podem terminar.
+
+Com a opção ativa, o título público do jogo identificado no catálogo é usado em pedidos HTTPS a thumbnails.libretro.com, raw.githubusercontent.com e pt.wikipedia.org. O fornecedor recebe o título, o endereço IP e cabeçalhos de conexão. Abrir o artigo na Wikipédia é uma ação separada no navegador. O aplicativo não envia arquivos de ROM, caminhos locais, hashes ou saves a esses serviços.
+
+O modo online é opcional e separado. Criar um convite ou gerar uma resposta usa STUN do Google (stun.l.google.com) para estabelecer uma conexão WebRTC. O serviço e o participante podem conhecer seu IP. A sessão transmite imagem e áudio do jogo ao convidado e comandos ao anfitrião. Compartilhe códigos apenas em particular. Feche a sessão para parar.
+
+Não há conta WICOS nem telemetria própria. A biblioteca, cópias das ROMs, capas, configurações e saves ficam em %APPDATA%\WICOS SNES. A desinstalação preserva essa pasta. Para excluir os dados, feche o programa, faça backup dos saves desejados e remova apenas essa pasta.
+
+A instalação por usuário cria uma entrada no menu Iniciar, arquivos em %LOCALAPPDATA%\Programs\WICOS SNES e um registro de desinstalação. Para remover, use Configurações do Windows > Aplicativos > Aplicativos instalados.
+
+Políticas dos fornecedores
+- https://www.libretro.com/index.php/privacy-policy/
+- https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement
+- https://foundation.wikimedia.org/wiki/Policy:Privacy_policy
+- https://policies.google.com/privacy

@@ -1,0 +1,93 @@
+WICOS SNES 0.4.1 • Windows x64 • Pré-lançamento
+Instale pelo pacote NSIS. Abra WICOS SNES no menu Iniciar.
+Para desinstalar, use Aplicativos instalados. Os dados são preservados.
+As consultas de mídia e textos começam desativadas. Para habilitar,
+abra Configurações > Dados online > Ativados. Consulte PRIVACY.md.
+
+BANNER E SELEÇÃO
+Passe o mouse sobre uma capa ou selecione com Tab e as setas.
+Um clique memoriza o jogo. Use Jogar ou Continuar no banner. Para abrir
+a ficha, clique em Detalhes, dê dois cliques na capa ou pressione Enter.
+O fundo tenta usar uma captura da partida, depois a tela de título e por
+fim a capa. Sem imagem disponível, o WICOS usa uma cor própria do jogo.
+O catálogo local informa ano, gênero, região, estúdio e jogadores quando
+disponíveis. Ao selecionar, o programa também procura trechos em português
+na Wikipédia pelo título público e mostra um resumo local se não encontrar.
+Os trechos podem ser abreviados. Consulte o artigo e seu histórico pelo
+botão Wikipédia ou em Detalhes. Textos de colaboradores da Wikipédia em
+português, sob CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+As imagens e os textos recuperados ficam em Cartuchos para uso offline.
+
+ÍCONE
+O executável contém o ícone do controle roxo em sete resoluções.
+Use o executável da nova pasta. Um atalho antigo pode continuar apontando
+para outra versão. Nesse caso, recrie o atalho a partir do novo executável.
+O ícone fica em runtime/resources/app/assets/wicos.ico.
+
+CAPAS E INFORMAÇÕES
+O WICOS identifica os jogos no PC pelo conteúdo e, se necessário, pelo
+nome do arquivo. O catálogo do Libretro está incluído e funciona offline.
+Não envia ROMs, caminhos locais, hashes ou saves ao serviço de capas.
+O título público do jogo é consultado também em pt.wikipedia.org.
+O título público da capa é consultado em thumbnails.libretro.com e, em
+caso de falha, em raw.githubusercontent.com. O serviço recebe seu IP.
+As capas ficam em Cartuchos, com o sufixo .auto.jpg. Capas personalizadas
+têm prioridade. Se estiver sem internet, a busca de capas pendentes é
+repetida ao reconectar ou ao reabrir. Também há um botão em Configurações.
+Ao clicar no jogo, veja os dados e o método de identificação. Quando a
+busca foi pelo nome, use Corrigir identificação pelo nome se precisar.
+Para traduções e modificações, tente o nome original com região entre
+parênteses. Nem todos os títulos e edições têm capa ou dados completos.
+
+BIBLIOTECA
+Adicionar ROM aceita arquivos .sfc, .smc e .zip. Adicionar pasta procura
+esses arquivos em toda a árvore de subpastas. Escolha só sua coleção de
+jogos. Use arquivos confiáveis que você tenha direito de usar.
+ZIPs podem conter várias ROMs e pastas. ZIPs protegidos por senha, ZIPs
+dentro de ZIPs, RAR e 7z não são processados. Limite de 16 MiB por ROM.
+O armazenamento local precisa de espaço para as ROMs descompactadas.
+Cópias idênticas são ignoradas mesmo se tiverem outro nome ou cabeçalho
+de copiador. Parar mantém os jogos já lidos. Ao final, confira o resumo.
+As capas disponíveis são buscadas automaticamente em segundo plano.
+Deixe o programa aberto até a fila terminar. As pendências são retomadas
+na próxima abertura. O botão Adicionar pasta faz uma importação por vez.
+Para localizar jogos novos, selecione a mesma pasta novamente.
+O aplicativo copia os dados e não altera seus arquivos de origem.
+Clique em uma capa para iniciar, continuar, carregar, favoritar ou escolher
+uma imagem JPG, PNG ou WebP. Retirar uma ROM apenas oculta a entrada.
+Reimporte o mesmo arquivo para recuperar a entrada.
+Faça backup da pasta inteira em Configurações > Abrir pasta de dados
+com o programa fechado. Os dados ficam em %APPDATA%\WICOS SNES.
+Os estados dependem da versão do núcleo. A SRAM fica ao lado da cópia
+da ROM em Cartuchos. Volte à biblioteca antes de encerrar.
+
+CONTROLES
+P1 • Setas, Z=B, X=A, A=Y, S=X, Q=L, W=R, Enter=Start, Shift direito=Select.
+P2 • I/K/J/L, G=B, H=A, T=Y, Y=X, U=L, O=R, B=Start, V=Select.
+Conecte um controle e pressione um botão com a janela ativa. Abra Controles
+para mapear as teclas e botões dos dois jogadores. O suporte depende de o
+Windows e o Chromium detectarem o controle. Isso inclui Xbox, PS4 e modelos
+USB compatíveis. O PS3 pode exigir um driver compatível já instalado.
+F5 salva no slot escolhido. F8 restaura. Há três slots manuais por jogo.
+Continuar usa o estado automático, atualizado ao voltar e a cada minuto
+de emulação. Iniciar do começo substitui esse estado na próxima gravação.
+Espaço pausa. Segure R para retroceder ou Tab para acelerar até 2x.
+F11 alterna a tela cheia. Esc sai da tela cheia ou volta à biblioteca.
+As saídas Full HD e 4K ampliam a imagem 4:3 para 1440x1080 ou 2880x2160
+antes do ajuste à janela. A resolução interna do SNES é preservada.
+O filtro CRT é aplicado na tela local. As sete conquistas são do aplicativo.
+
+ONLINE EXPERIMENTAL
+1. O anfitrião abre um jogo para dois e clica em Online > Criar convite.
+2. Use Ctrl+C para copiar o código selecionado e envie em particular.
+3. No outro PC, o convidado abre Jogar online, cola o convite e escolhe
+   Gerar resposta. Copia o código gerado e devolve ao anfitrião.
+4. O anfitrião cola a resposta no campo superior e clica em Conectar.
+   Mantenham os diálogos abertos até a conexão. Para recomeçar, fechem
+   o diálogo e gerem códigos novos.
+O convidado usa o controle/teclado P1 local e joga como P2 remoto.
+O anfitrião transmite vídeo e som. Só ele precisa da ROM. Atraso depende
+da rede. Conexão WebRTC direta com STUN do Google, sem servidor TURN.
+Alguns roteadores, NATs e firewalls podem impedir a conexão. Os códigos
+podem revelar dados de rede. Use somente com pessoas de confiança.
+
