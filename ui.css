@@ -747,3 +747,7 @@ dialog:has(#duoLog){width:min(94vw, max(480px,46vw))}
 .roomCard b{font-size:1.05em}
 dialog:has(.lobby){width:min(94vw,max(500px,48vw))}
 dialog:has(.room-options){width:min(95vw,max(480px,44vw))}
+.guardTools{display:flex;align-items:center;justify-content:space-between;gap:1em;margin-bottom:.65em;color:#72e7cc;font-size:.9em}
+#content .guardTools button{width:auto;color:#e6dbff;border:1px solid #70648e;padding:.55em .9em}
+#content .guardTools button[aria-pressed=true]{background:var(--a);color:#111328}
+#duoLog span{unicode-bidi:isolate}

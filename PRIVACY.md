@@ -24,7 +24,15 @@ O teste, a criação e a entrada em salas enviam solicitações ao servidor esco
 
 ## Multiplayer na 0.4.7
 
-Ao abrir Jogar online, o aplicativo consulta a disponibilidade do servidor escolhido, por padrão https://sala.codexus.dev. O teste se repete a cada 30 segundos nessa tela. Durante uma partida por sala, o anfitrião prepara uma sala temporária privada e a renova para permitir a reconexão. As chaves de acesso ficam em memória. O chat, o ping e a revanche passam diretamente entre os jogadores. As últimas 60 mensagens ficam em memória durante a sessão. O aplicativo não grava o histórico em disco. O Windows registra o protocolo wicos-snes para preencher o código do convite. O jogador confirma a entrada. O link contém apenas o código e deve ser compartilhado em particular.
+Ao abrir Jogar online, o aplicativo consulta a disponibilidade do servidor escolhido, por padrão https://salas.wicos.online. O teste se repete a cada 30 segundos nessa tela. Durante uma partida por sala, o anfitrião prepara uma sala temporária privada e a renova para permitir a reconexão. As chaves de acesso ficam em memória. O chat, o ping e a revanche passam diretamente entre os jogadores. As últimas 60 mensagens ficam em memória durante a sessão. O aplicativo não grava o histórico em disco. O Windows registra o protocolo wicos-snes para preencher o código do convite. O jogador confirma a entrada. O link contém apenas o código e deve ser compartilhado em particular.
 
 Salas públicas e privadas
 Somente ao criar uma sala pública o título exibido, o código e um identificador ficam disponíveis no diretório. Confira se o nome do arquivo contém dados pessoais antes de publicar. A lista é atualizada a cada oito segundos enquanto aberta. Aceitar alguém transmite o jogo e pode revelar seu IP. A senha de uma sala privada é enviada ao servidor escolhido por HTTPS. Use uma senha exclusiva. O servidor fornecido mantém em memória um verificador scrypt com salt aleatório. A senha não entra no convite nem é gravada no disco pelo aplicativo.
+
+Chat na 0.4.8
+A filtragem é local e não envia o conteúdo do chat a serviços de moderação.
+Para reduzir spam, o app mantém por alguns segundos dados das mensagens
+recentes na memória da sessão. Silenciar jogador não altera o áudio do jogo.
+
+Transição do servidor oficial
+Ao abrir Jogar online pela primeira vez na transição, o app testa a disponibilidade e o diretório de https://salas.wicos.online. Até que ambos respondam, poderá usar https://sala.codexus.dev e tentar novamente ao reabrir o menu. Após a primeira validação bem-sucedida o aplicativo salva o novo endereço e deixa de consultar o anterior. Servidores personalizados são mantidos. Durante os testes, os servidores podem receber seu endereço IP.

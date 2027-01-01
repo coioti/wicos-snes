@@ -1,7 +1,8 @@
 // Six digits identify a temporary room. Only the host can authorize sharing.
 let room = null;
-const officialRooms="https://sala.codexus.dev";
-const serverUrl = () => db.roomsURL || officialRooms;
+const officialRooms=RoomOrigin.official;
+let sessionServer=RoomOrigin.preferred(db.roomsURL);
+const serverUrl=()=>sessionServer;
 let savedInvite="";
 api.onInvite?.(code=>{
   if(!/^[1-9][0-9]{5}$/.test(code))return;
@@ -40,7 +41,7 @@ function roomSettings(back) {
   node("p","Informe o mesmo endereço HTTPS nos dois PCs. Use apenas um servidor de confiança. Ele recebe seu IP e os dados temporários de conexão.",content);
   const url=node("input","",content,"server-url");
   url.placeholder=officialRooms;
-  url.value=serverUrl();
+  url.value=RoomOrigin.preferred(db.roomsURL);
   url.setAttribute("aria-label","Endereço do servidor");
   const saveButton=action("Testar e salvar",async()=>{
     const value=url.value.trim().replace(/\/$/,"");
@@ -52,7 +53,12 @@ function roomSettings(back) {
       const response=await api.signal(value,{action:"health"});
       if (!url.isConnected) return;
       if (response.status!==200) return msg("Servidor indisponível. Confira domínio, certificado e /health.");
-      db.roomsURL=value;
+      const target=RoomOrigin.preferred(value);
+      if(target===officialRooms && await RoomOrigin.resolve(target,false,api.signal)!==officialRooms)
+        return msg("O novo servidor ainda não está disponível. Volte para Jogar online para usar a transição automática.");
+      if(!url.isConnected||!modal.open)return;
+      sessionServer=db.roomsURL=target;
+      if(target===officialRooms)db.roomsMigrated=true;
       persist();
       back();
     } catch { if (url.isConnected) msg("Não foi possível testar o servidor."); }
@@ -63,14 +69,25 @@ function roomSettings(back) {
   action("← Voltar",back);
   url.focus();
 }
-function network() {
+async function network() {
   if (channel?.readyState==="open") {
     chatPanel();
     return;
   }
   disconnect();
   panel("Jogar online");
+  const checking=node("div","Conferindo servidor de salas…",content,"roomHealth");
+  const selected=await RoomOrigin.resolve(db.roomsURL,db.roomsMigrated,api.signal);
+  if(!checking.isConnected||!modal.open)return;
+  checking.remove();
+  sessionServer=selected;
+  if(selected===officialRooms&&!db.roomsMigrated){
+    db.roomsMigrated=true;
+    db.roomsURL=officialRooms;
+    persist();
+  }
   healthBadge();
+  if(selected===RoomOrigin.previous)node("small","Servidor anterior em uso durante a migração. O novo endereço será testado ao reabrir Jogar online.",content,"hint");
   const current=game;
   const config=()=>roomSettings(network);
   if(!current)action("Salas públicas",publicRooms).className="browseRooms";

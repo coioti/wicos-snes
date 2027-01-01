@@ -1,4 +1,4 @@
-WICOS SALAS 0.4.7 • Atualização de sala.codexus.dev
+WICOS SALAS 0.4.7 • Atualização de salas.wicos.online
 
 1. Extraia este ZIP numa pasta de preparação fora do site, por exemplo /opt/wicos-047. O arquivo server.js usa apenas Node.js 22 ou mais recente. Não instale dependências.
 2. No Terminal do aaPanel confira quem atende a porta.
@@ -8,7 +8,7 @@ WICOS SALAS 0.4.7 • Atualização de sala.codexus.dev
 3. Faça backup do server.js ativo fora do site. Em horário sem partidas, substitua apenas esse arquivo pelo novo server.js, preservando o dono e as permissões de leitura. No Node Project o caminho usado anteriormente era /www/wwwroot/codexus.dev/sala/server.js. No instalador systemd é /opt/wicos-salas/server.js.
 4. Reinicie só o serviço identificado. Para Node Project use Restart no projeto ativo. Para systemd use systemctl restart wicos-salas. NÃO rode instalar.sh por cima de outro serviço. O reinício descarta salas temporárias. Mantenha porta, proxy e certificado.
 5. Teste a lista pública no terminal.
-   curl -fsS -H 'Content-Type: application/json' -d '{"action":"list"}' https://sala.codexus.dev/v1/rooms
+   curl -fsS -H 'Content-Type: application/json' -d '{"action":"list"}' https://salas.wicos.online/v1/rooms
    Sem jogadores, espere {"rooms":[],"total":0}. Se falhar teste o mesmo comando com http://127.0.0.1:32144/v1/rooms. O teste /health sozinho também funciona na versão antiga.
 6. Instale 0.4.7 nos dois computadores. Teste uma sala Pública e depois uma Privada. Clientes antigos continuam usando convites comuns.
 Se o serviço falhar, restaure o server.js anterior e reinicie a mesma instância. Nunca abra a porta interna 32144 ao público.

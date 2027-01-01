@@ -36,7 +36,7 @@ function showUpdates() {
   by("new-release")?.remove();
   panel("Atualizações");
   modal.scrollTop = 0;
-  node("small","WICOS SNES 0.4.7  ·  Windows x64",content);
+  node("small","WICOS SNES 0.4.8  ·  Windows x64",content);
   const row = node("label","Canal de atualização",content,"line");
   const select = node("select","",row);
   select.id = "update-channel";

@@ -1,19 +1,19 @@
 Unicode True
 !include "MUI2.nsh"
 Name "WICOS SNES"
-OutFile "dist/WICOS-SNES-Setup-0.4.7.exe"
+OutFile "dist/WICOS-SNES-Setup-0.4.8.exe"
 InstallDir "$LOCALAPPDATA\Programs\WICOS SNES"
 RequestExecutionLevel user
 SetCompressor zlib
 !define MUI_ICON "assets/wicos.ico"
 !define MUI_UNICON "assets/wicos.ico"
 !define UNKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\WICOS-SNES"
-VIProductVersion "0.4.7.0"
+VIProductVersion "0.4.8.0"
 VIAddVersionKey "ProductName" "WICOS SNES"
-VIAddVersionKey "ProductVersion" "0.4.7.0"
-VIAddVersionKey "FileVersion" "0.4.7.0"
+VIAddVersionKey "ProductVersion" "0.4.8.0"
+VIAddVersionKey "FileVersion" "0.4.8.0"
 VIAddVersionKey "FileDescription" "WICOS SNES Setup"
-VIAddVersionKey "OriginalFilename" "WICOS-SNES-Setup-0.4.7.exe"
+VIAddVersionKey "OriginalFilename" "WICOS-SNES-Setup-0.4.8.exe"
 VIAddVersionKey "LegalCopyright" "WICOS SNES contributors • GPL-3.0-or-later"
 !define MUI_WELCOMEPAGE_TEXT "Feche o WICOS SNES antes de continuar. A instalação cria um atalho no menu Iniciar e preserva seus jogos. As consultas online são opcionais e começam desligadas."
 !insertmacro MUI_PAGE_WELCOME
@@ -39,7 +39,7 @@ Section
  WriteUninstaller "$INSTDIR\Uninstall.exe"
  CreateShortcut "$SMPROGRAMS\WICOS SNES.lnk" "$INSTDIR\WICOS-SNES.exe"
  WriteRegStr HKCU "${UNKEY}" "DisplayName" "WICOS SNES"
- WriteRegStr HKCU "${UNKEY}" "DisplayVersion" "0.4.7"
+ WriteRegStr HKCU "${UNKEY}" "DisplayVersion" "0.4.8"
  WriteRegStr HKCU "${UNKEY}" "DisplayIcon" "$INSTDIR\WICOS-SNES.exe"
  WriteRegStr HKCU "${UNKEY}" "UninstallString" '"$INSTDIR\Uninstall.exe"'
 SectionEnd

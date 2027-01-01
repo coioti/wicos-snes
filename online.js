@@ -19,6 +19,9 @@ function disconnect() {
     by(id).hidden = false;
 }
 function wire(ch, host) {
+  if(channel || ch.label!=="player2"){ch.close();return;}
+  const packetLimit=ChatGuard.limiter(600,3000);
+  const excessive=ChatGuard.limiter(8,5000);
   channel = ch;
   ch.onopen = () => {
     if (channel !== ch) return;
@@ -51,7 +54,12 @@ function wire(ch, host) {
   };
   ch.onmessage = (e) => {
     if (channel!==ch)return;
-    if (host && /^\d{1,4}$/.test(e.data)) remote = Number(e.data) & 4095;
+    const now=performance.now();
+    if(!packetLimit(now)||typeof e.data!=="string"||e.data.length>1800){
+      if(duo&&!excessive(now))leaveDuo("Sala encerrada por excesso de dados.");
+      return;
+    }
+    if(host && /^\d{1,4}$/.test(e.data) && Number(e.data)<=4095) remote=Number(e.data);
     else dataDuo(e.data);
   };
   ch.onclose = () => {
@@ -130,7 +138,7 @@ function manualNetwork(host) {
   const guide = node("p", host ?
     "Crie um convite para o jogador 2. Mantenha esta janela aberta." :
     "Cole o convite do anfitrião abaixo. Para hospedar, abra um jogo e clique em Online.", box);
-  node("small", "Use a versão 0.4.7 nos dois PCs. WebRTC com STUN do Google pode revelar seu IP. Troque códigos em particular.", box);
+  node("small", "Use a versão 0.4.8 nos dois PCs. WebRTC com STUN do Google pode revelar seu IP. Troque códigos em particular.", box);
   const output = node("div", "", box);
   output.hidden = true;
   node("strong", host ? "1 · Seu convite" : "2 · Sua resposta", output);

@@ -52,14 +52,29 @@ function chatPanel(){
   press.clear(); turbo=reversing=false;
   panel(d.host?"Sala · Anfitrião":"Sala · Jogador 2");
   by("duoChat").textContent="Chat";
+  const tools=node("div","",content,"guardTools");
+  const status=node("span","Links bloqueados · Antispam ativo",tools);
+  status.setAttribute("role","status");
+  const mute=action("",()=>{
+    d.guard.muted=!d.guard.muted;
+    refreshMute();
+  },tools);
+  function refreshMute(){
+    mute.textContent=d.guard.muted?"Reativar chat":"Silenciar jogador";
+    mute.setAttribute("aria-pressed",String(d.guard.muted));
+    status.textContent=d.guard.muted?"Mensagens e pedidos silenciados":"Links bloqueados · Antispam ativo";
+  }
+  refreshMute();
   const log=node("div","",content);log.id="duoLog";log.setAttribute("role","log");
   paintLog(d);
   const row=node("div","",content,"duoRow");
   const input=node("input","",row);
   input.maxLength=240;input.placeholder="Mensagem para seu amigo";input.autocomplete="off";
   const submit=action("Enviar",()=>{
-    const text=input.value.trim();
-    if(!text)return;
+    if(duo!==d||!modal.open)return;
+    const {text,error}=d.guard.out(input.value,performance.now());
+    if(error){msg(error);input.focus();return;}
+    by("notice")?.remove();
     if(!sendD(d,"chat",text))return msg("Aguarde a conexão para enviar.");
     addLine(d,"Você",text);input.value="";input.focus();
   },row);
@@ -69,6 +84,7 @@ function chatPanel(){
   action("Jogar novamente",()=>{
     if(duo!==d)return;
     if(!d.host){
+      if(!d.guard.request(performance.now()))return msg("Aguarde 10 segundos entre pedidos.");
       if(sendD(d,"replay")) msg("Pedido enviado ao anfitrião.");
       return;
     }
@@ -108,7 +124,7 @@ function reconnect(d) {
   endDuo(false);
   disconnect();
   guest=!d.host;
-  openRoom(d.host,t.code,{...t,log:d.log});
+  openRoom(d.host,t.code,{...t,log:d.log,guard:d.guard});
 }
 function tuneStream(pc) {
   for(const s of pc.getSenders()){
@@ -127,7 +143,7 @@ function tuneStream(pc) {
   }
 }
 function beginDuo(ch,host,session){
-  const d=duo={ch,host,url:session?.url,log:session?.retry?.log||[],last:performance.now(),refresh:0};
+  const d=duo={ch,host,pendingPings:new Set(),guard:session?.retry?.guard||ChatGuard.session(),url:session?.url,log:session?.retry?.log||[],last:performance.now(),refresh:0};
   by("duo").hidden=false;
   by("online").textContent="Sala";
   by("duoChat").textContent="Chat";
@@ -145,6 +161,8 @@ function beginDuo(ch,host,session){
     if(d.compatible && now-d.last>4500){remote=0;badge.textContent="Reconectando…";}
     if(d.compatible && now-d.last>11500)return reconnect(d);
     if(!d.compatible && now-d.last>5000)badge.textContent="Conectado";
+    for(const stamp of d.pendingPings)if(now-stamp>12000)d.pendingPings.delete(stamp);
+    d.pendingPings.add(now);
     sendD(d,"ping",now);
     reserve(d);
   }
@@ -152,27 +170,32 @@ function beginDuo(ch,host,session){
 }
 function dataDuo(raw){
   const d=duo;
-  if(!d||typeof raw!=="string"||raw.length>1800)return;
-  let packet;
-  try{packet=JSON.parse(raw);}catch{return;}
+  if(!d)return;
+  const packet=ChatGuard.decode(raw);
   if(!packet)return;
   const {type,value:v}=packet;
+  const now=performance.now(),guard=d.guard;
   if(type==="bye"){endDuo(false);return leaveDuo(d.host?"O jogador 2 saiu da sala.":"O anfitrião fechou a sala.");}
-  if(type==="ping"&&Number.isFinite(v))sendD(d,"pong",v);
-  if(type==="pong"&&Number.isFinite(v)){
-    const now=performance.now();
-    if(v>now||now-v>12000)return;
+  if(type==="ping"&&guard.pings(now))sendD(d,"pong",v);
+  if(type==="pong"&&d.pendingPings.delete(v)&&now-v<=12000){
     d.last=now;d.compatible=true;
     badge.textContent=Math.round(now-v)+" ms";
     reserve(d);
   }
-  if(type==="ticket"&&!d.host&&d.url&&/^\d{6}$/.test(v?.code)&&/^[a-f0-9]{64}$/.test(v?.key))
+  if(type==="ticket"&&!d.host&&d.url&&guard.tickets(now))
     d.ticket={url:d.url,code:v.code,key:v.key};
-  if(type==="chat"&&typeof v==="string"&&v.length<=240&&v.trim())
-    addLine(d,d.host?"Jogador 2":"Anfitrião",v);
-  if(type==="replay"&&d.host){
+  if(guard.muted)return;
+  if(type==="chat"&&guard.attempts(now)){
+    const {error,text}=guard.incoming(v,now);
+    if(error){
+      if(modal.open&&by("duoLog")&&guard.warn(now))msg("Uma mensagem foi bloqueada pelo filtro do chat.");
+      return;
+    }
+    addLine(d,d.host?"Jogador 2":"Anfitrião",text);
+  }
+  if(type==="replay"&&d.host&&guard.notify(now)){
     addLine(d,"Jogador 2","Vamos jogar novamente?");
     msg("Pedido de revanche. Abra o chat e clique em Jogar novamente.");
   }
-  if(type==="restart"&&!d.host)msg("O anfitrião reiniciou a partida.");
+  if(type==="restart"&&!d.host&&guard.notify(now))msg("O anfitrião reiniciou a partida.");
 }

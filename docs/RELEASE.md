@@ -1,19 +1,15 @@
 ## Português
 
-- Em Jogar online → Salas públicas, escolha uma partida e clique em Entrar. O anfitrião aprova a entrada.
-- Em Privada, defina uma senha de 6 a 64 caracteres. Compartilhe a senha separadamente do link.
-- Por convite continua como padrão e funciona com o servidor antigo.
+- O novo servidor oficial é **salas.wicos.online**. Ao abrir Jogar online, o app verifica a disponibilidade e a lista de salas antes de migrar. Até a primeira validação, pode usar o endereço anterior. Servidores personalizados são preservados.
+- O chat filtra links no envio e no recebimento e limita mensagens repetidas. Pressione **F2 → Silenciar jogador** para ocultar mensagens e pedidos de revanche sem interromper a partida.
+- O aplicativo verifica o formato e o tamanho dos dados recebidos e encerra a conexão em caso de excesso persistente.
 
-**Administradores:** os novos modos exigem o servidor 0.4.7. Consulte ATUALIZAR.txt no ZIP do servidor e reinicie apenas a instância existente. O instalador do Windows não atualiza a VPS.
-
-Instale a 0.4.7 nos dois PCs. Windows x64, instalador sem assinatura digital. Verifique SHA256SUMS.txt e faça backup de `%APPDATA%\WICOS SNES`.
+Compatível com o servidor 0.4.7. Instale a 0.4.8 nos dois PCs. Instalador Windows x64 sem assinatura digital. Confira SHA256SUMS.txt e faça backup de `%APPDATA%\WICOS SNES` antes de atualizar.
 
 ## English
 
-- Select Jogar online → Salas públicas → Entrar to join a public room without a code. The host approves entry.
-- Choose Privada for a password-protected room. Share the password separately from the link.
-- Por convite remains the default and works with the previous server.
+- **salas.wicos.online** is the new official server. The app verifies server health and the room directory before switching. The previous address may be used until the first successful check. Custom servers are preserved.
+- Chat filters incoming and outgoing links and limits repeated messages. Press **F2 → Silenciar jogador** to mute messages and rematch requests without interrupting play.
+- Incoming data is checked for format and size. Persistent excessive traffic ends the connection.
 
-**Administrators:** the new modes require room server 0.4.7. Back up server.js and restart only the existing instance after replacing it. The Windows installer does not update the VPS.
-
-Install 0.4.7 on both PCs. Unsigned Windows x64 installer. Verify SHA256SUMS.txt and back up `%APPDATA%\WICOS SNES`.
+Compatible with room server 0.4.7. Install 0.4.8 on both PCs. Unsigned Windows x64 installer. Verify SHA256SUMS.txt and back up `%APPDATA%\WICOS SNES` before updating.

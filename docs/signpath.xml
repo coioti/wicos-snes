@@ -1,6 +1,6 @@
 <artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
   <zip-file>
-    <pe-file path="WICOS-SNES-Setup-0.4.7.exe" product-name="WICOS SNES" product-version="0.4.7.0" file-version="0.4.7.0" original-filename="WICOS-SNES-Setup-0.4.7.exe">
+    <pe-file path="WICOS-SNES-Setup-0.4.8.exe" product-name="WICOS SNES" product-version="0.4.8.0" file-version="0.4.8.0" original-filename="WICOS-SNES-Setup-0.4.8.exe">
       <authenticode-sign/>
     </pe-file>
   </zip-file>
