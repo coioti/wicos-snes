@@ -10,7 +10,7 @@ function origin(value) {
 async function signal(base, data) {
   let url;
   try { url = origin(base); } catch { return {status:400}; }
-  if (!["health","create","join","poll","offer","answer","close"].includes(data?.action))
+  if (!["health","list","publish","visit","locked","unlock","create","join","poll","offer","answer","close"].includes(data?.action))
     return {status:400};
   const health = data.action === "health";
   const options = {redirect:"error",signal:AbortSignal.timeout(9000)};

@@ -6,7 +6,7 @@
   },
   "main": "main.js",
   "name": "wicos-snes",
-  "version": "0.4.6",
+  "version": "0.4.7",
   "license": "GPL-3.0-or-later",
   "description": "Biblioteca e emulador de Super Nintendo para Windows com bsnes",
   "private": true,

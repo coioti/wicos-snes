@@ -73,6 +73,7 @@ function network() {
   healthBadge();
   const current=game;
   const config=()=>roomSettings(network);
+  if(!current)action("Salas públicas",publicRooms).className="browseRooms";
   const box=node("div","",content,"room-options");
   node("strong","JOGADOR 1  ·  ANFITRIÃO",box);
   const games=db.games.filter(g=>!g.hidden).sort((a,b)=>titleOf(a).localeCompare(titleOf(b)));
@@ -82,13 +83,20 @@ function network() {
     list.setAttribute("aria-label","Jogo da sala");
     for (const g of games) node("option",titleOf(g),list);
   } else node("p",current?titleOf(current):"Importe um jogo para hospedar. Você pode entrar sem ROM.",box);
+  const options=roomModes(box,()=>{
+    const selectedGame=current||games[list?.selectedIndex];
+    const title=selectedGame?titleOf(selectedGame):"";
+    return String(title||"").split(/[\\/]/).pop().trim().slice(0,72)||"Jogo de SNES";
+  });
   const create=action("Criar sala",()=>{
+    const choice=options();
+    if(!choice)return;
     if (!serverUrl()) return config();
     if (!current) {
       start(games[list.selectedIndex]);
       if (!game) return;
     }
-    openRoom(true);
+    openRoom(true,undefined,null,choice);
   },box);
   create.className="room-primary";
   create.disabled=!current&&!games.length;
@@ -111,7 +119,8 @@ function network() {
   action("Usar convite manual",()=>manualNetwork(!!game));
   node("small","Troque o código em particular. A conexão WebRTC direta pode revelar seu IP ao outro jogador. O servidor de salas e o STUN do Google recebem dados de rede.",content);
 }
-function openRoom(host, code, retry=null) {
+function openRoom(host, code, retry=null, choice={}) {
+  const initial=choice.action||(host?"create":"join");
   panel(host?"Sua sala":"Entrar em uma sala");
   const r=room={url:retry?.url||serverUrl(),code,key:retry?.key,retry};
   const live=()=>room===r && modal.open;
@@ -134,13 +143,23 @@ function openRoom(host, code, retry=null) {
   async function request(action,sdp) {
     let reply;
     for(let attempt=0;attempt<5;attempt++){
-      try {reply=await api.signal(r.url,{action,code:r.code,key:r.key,sdp});}
+      try {
+        const payload=action===initial?{...choice}:{};
+        delete choice.password;
+        reply=await api.signal(r.url,{...payload,action,code:r.code,key:r.key,sdp});
+      }
       catch {reply={status:0};}
       if(!retry || !live() || (reply.status && reply.status<500))break;
       await new Promise(done=>setTimeout(done,1500));
       if(!live())throw Error();
     }
     const {status,result}=reply;
+    if(status===401&&["join","unlock"].includes(action)&&live()){
+      stopRoom();unlockRoom(code,action==="unlock");throw new CodeError("Senha necessária.");
+    }
+    if(["publish","locked"].includes(action)&&[400,404].includes(status))throw new CodeError(oldLobby);
+    if(status===429&&action==="unlock")throw new CodeError("Limite de tentativas. Peça uma nova sala.");
+    if(status===503)throw new CodeError("Servidor ocupado. Tente novamente em instantes.");
     if (status!==200) throw new CodeError(errors[status]||"Servidor indisponível. Confira sua conexão e o endereço configurado.");
     return result;
   }
@@ -190,7 +209,7 @@ function openRoom(host, code, retry=null) {
     if (host && result.stage==="pending") {
       if(retry)return negotiate();
       if (!/^\d{4}$/.test(result.check)) throw Error();
-      state.textContent="Pedido de entrada. Confira se o jogador 2 vê a mesma identificação antes de aceitar.";
+      state.textContent=initial==="publish"?"Um jogador quer entrar. Aceite apenas se confiar nele. A partida transmite o jogo e pode revelar seu IP.":"Pedido de entrada. Confira se o jogador 2 vê a mesma identificação antes de aceitar.";
       area.replaceChildren();
       node("strong","Identificação · "+result.check,area);
       const accept=action("Aceitar jogador 2",()=>run(()=>negotiate()),area);
@@ -214,12 +233,12 @@ function openRoom(host, code, retry=null) {
       state.textContent="Reconectando a dupla…";
       return poll();
     }
-    const result=await request(host?"create":"join");
+    const result=await request(initial);
     if (!/^\d{6}$/.test(result.code)||!/^[0-9a-f]{64}$/.test(result.key)) throw Error();
     r.code=result.code; r.key=result.key;
     if (!live()) {await request("close");return;}
     if (host) {
-      state.textContent="Envie os seis dígitos ao jogador 2. A sala expira em cinco minutos.";
+      state.textContent=initial==="publish"?"Sala pública na lista por até cinco minutos. Aguarde um pedido de entrada.":initial==="locked"?"Sala privada por cinco minutos. Envie o link e a senha separadamente.":"Envie o código ou link. A sala expira em cinco minutos.";
       const digits=node("div",r.code,area,"room-digits");
       const link="wicos-snes://sala/"+r.code;
       const share=action("Copiar link",async()=>{

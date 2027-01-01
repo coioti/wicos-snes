@@ -22,21 +22,65 @@ function createServer(now=Date.now) {
     if (action === "join" || action === "create") return ++row[action] <= 10;
     return true;
   }
-  function processCall(ip, body, send) {
+  const {timingSafeEqual,scrypt}=require("node:crypto");
+  const derive=require("node:util").promisify(scrypt);
+  const valid=p=>typeof p==="string" && p.trim().length>=6 && p.length<=64;
+  let busy=0;
+  async function digest(password,salt){
+    if(busy>=4)return null;
+    busy++;
+    try{return await derive(password,salt,32);}finally{busy--;}
+  }
+  async function processCall(ip, body, send) {
     if (!body || typeof body !== "object") return send(400);
     const {action,code,key,sdp} = body, time = now();
-    if (!allowed(ip,action,time)) return send(429);
-    if (action === "create") {
+    const cost=["publish","locked"].includes(action)?"create":["unlock","visit"].includes(action)?"join":action;
+    if (!allowed(ip,cost,time)) return send(429);
+    if(action==="list"){
+      const page=body.page??0;
+      if(!Number.isInteger(page)||page<0||page>24)return send(400);
+      const entries=[];
+      for(const [code,r] of rooms)if(r.listing&&r.stage==="waiting"&&time<r.until&&time-r.seen<18000)
+        entries.push({code,id:r.listing,title:r.title});
+      entries.reverse();
+      return send(200,{rooms:entries.slice(page*40,page*40+40),total:entries.length});
+    }
+    if (["create","publish","locked"].includes(action)) {
+      let title,salt,hash;
+      if(action==="publish"){
+        if(typeof body.title!=="string"||body.title.length>72)return send(400);
+        title=body.title.replace(/[\x00-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]/g,"").trim();
+        if(!title)return send(400);
+      }
+      if(action==="locked"){
+        if(!valid(body.password))return send(400);
+        salt=randomBytes(16);hash=await digest(body.password,salt);
+        if(!hash)return send(503);
+      }
       if (rooms.size >= 1000) return send(503);
       let id;
       do id = String(randomInt(100000,1000000)); while (rooms.has(id));
       const room = {host:token(),until:time+lifetime,stage:"waiting"};
+      if(title)Object.assign(room,{title,listing:randomBytes(12).toString("hex"),seen:time});
+      if(hash)Object.assign(room,{salt,hash,attempts:0});
       rooms.set(id, room);
       return send(200,{code:id,key:room.host});
     }
     const r = rooms.get(code);
     if (!r || time >= r.until) return send(404);
-    if (action === "join") {
+    if (["join","unlock","visit"].includes(action)) {
+      if(action==="visit"&&(!r.listing||r.listing!==body.id||time-r.seen>=18000))return send(404);
+      if(action==="unlock"&&!r.hash)return send(404);
+      if(r.stage!=="waiting")return send(409);
+      if(r.hash){
+        if(action!=="unlock"||!valid(body.password))return send(401);
+        if(r.attempts>=6)return send(429);
+        r.attempts++;
+        const hash=await digest(body.password,r.salt);
+        if(!hash){r.attempts--;return send(503);}
+        if(!timingSafeEqual(hash,r.hash))return send(401);
+        if(rooms.get(code)!==r||now()>=r.until)return send(404);
+      }
       if (r.stage !== "waiting") return send(409);
       r.guest = token();
       r.stage = "pending";
@@ -47,6 +91,7 @@ function createServer(now=Date.now) {
     const host = key === r.host;
     if (action === "close") { rooms.delete(code); return send(200,{}); }
     if (action === "poll") {
+      if(host)r.seen=time;
       const result = {stage:r.stage,check:r.check};
       if (host && r.stage === "answered") result.sdp = r.answer;
       if (!host && r.stage === "offered") result.sdp = r.offer;
@@ -76,7 +121,7 @@ function createServer(now=Date.now) {
         if ((n+=chunk.length)>96000) return send(413);
         parts.push(chunk);
       }
-      processCall(ip,JSON.parse(Buffer.concat(parts).toString()),send);
+      await processCall(ip,JSON.parse(Buffer.concat(parts).toString()),send);
     } catch { if (!res.headersSent) send(400); }
   });
   const timer = setInterval(()=>cleanup(now()),10000);

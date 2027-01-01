@@ -733,7 +733,7 @@ function settings() {
     "F5 salva • F8 carrega • Espaço pausa • R rebobina • Tab acelera • F11 tela cheia • Esc volta. Use ROMs .sfc, .smc ou ZIP.",
     content,
   );
-  node("small", "WICOS SNES 0.4.6 • bsnes 115.1 • GPLv3+", content);
+  node("small", "WICOS SNES 0.4.7 • bsnes 115.1 • GPLv3+", content);
 }
 click("settings", settings);
 api.remote(db.remote===true);

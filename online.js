@@ -130,7 +130,7 @@ function manualNetwork(host) {
   const guide = node("p", host ?
     "Crie um convite para o jogador 2. Mantenha esta janela aberta." :
     "Cole o convite do anfitrião abaixo. Para hospedar, abra um jogo e clique em Online.", box);
-  node("small", "Use a versão 0.4.6 nos dois PCs. WebRTC com STUN do Google pode revelar seu IP. Troque códigos em particular.", box);
+  node("small", "Use a versão 0.4.7 nos dois PCs. WebRTC com STUN do Google pode revelar seu IP. Troque códigos em particular.", box);
   const output = node("div", "", box);
   output.hidden = true;
   node("strong", host ? "1 · Seu convite" : "2 · Sua resposta", output);

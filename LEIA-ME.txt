@@ -1,4 +1,4 @@
-WICOS SNES 0.4.6 • Windows x64 • Pré-lançamento
+WICOS SNES 0.4.7 • Windows x64 • Pré-lançamento
 Instale pelo pacote NSIS. Abra WICOS SNES no menu Iniciar.
 Para desinstalar, use Aplicativos instalados. Os dados são preservados.
 As consultas de mídia e textos começam desativadas. Para habilitar,
@@ -77,13 +77,17 @@ As saídas Full HD e 4K ampliam a imagem 4:3 para 1440x1080 ou 2880x2160
 antes do ajuste à janela. A resolução interna do SNES é preservada.
 O filtro CRT é aplicado na tela local. As sete conquistas são do aplicativo.
 
-SALAS ONLINE • 0.4.6
-1. Instale a 0.4.6 nos dois PCs. O endereço padrão é https://sala.codexus.dev.
+SALAS ONLINE • 0.4.7
+1. Instale a 0.4.7 nos dois PCs. O endereço padrão é https://sala.codexus.dev.
    Se já usa outro servidor, sua escolha será mantida. Para voltar ao oficial,
    abra Configurações > Servidor de salas > Usar servidor oficial.
    Abra Jogar online para consultar o indicador do servidor.
-2. Escolha o jogo, clique em Criar sala e envie o código ou o link em particular.
-3. O convidado abre o link no Windows ou cola o link ou os seis números
+2. Escolha o jogo e o modo de sala. Clique em Criar sala.
+   Por convite é o padrão sem senha e fora da lista.
+   Pública exibe o título. O convidado usa Jogar online > Salas públicas > Entrar.
+   Privada exige senha de 6 a 64 caracteres. Envie o link e a senha separadamente.
+   Após seis erros de senha, crie outra sala. Use servidor 0.4.7 nos novos modos.
+3. Para convites, o convidado abre o link no Windows ou cola o link ou os seis números
    em Jogar online na biblioteca. Clique em Entrar em uma sala. Só o anfitrião
    precisa da ROM. O link não troca o servidor configurado.
 4. Comparem a identificação antes de aceitar. A sala pendente dura cinco minutos.

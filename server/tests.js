@@ -36,3 +36,39 @@ test("expiração e limites",async t=>{
  for(let i=0;i<10;i++) await call("join",{code:"000000"},404);
  await call("join",{code:"000000"},429);
 });
+test("diretório mostra apenas vagas públicas e recusa entradas obsoletas",async t=>{
+ const {call,advance}=await setup(t);
+ await call("create");await call("locked",{password:"uma senha"});
+ const host=await call("publish",{title:"Teste"});
+ const list=await call("list");
+ assert.equal(list.total,1);
+ const [item]=list.rooms;
+ assert.deepEqual(Object.keys(item).sort(),["code","id","title"]);
+ assert.equal(item.code,host.code);
+ await call("visit",{...item,id:"stale"},404);
+ const guest=await call("visit",item);
+ assert.equal((await call("list")).total,0);
+ await call("visit",item,409);
+ await call("close",guest);
+ await call("publish",{title:"Teste 2"});
+ advance();assert.equal((await call("list")).total,0);
+});
+test("senha obrigatória inclusive para clientes antigos",async t=>{
+ const {call}=await setup(t);
+ const password="correta-123";
+ await call("locked",{password:"123"},400);
+ const {code}=await call("locked",{password});
+ await call("join",{code,password},401);
+ await call("visit",{code},404);
+ await call("unlock",{code,password:"incorreta"},401);
+ const guest=await call("unlock",{code,password});
+ assert.ok(guest.check);
+ await call("unlock",{code,password},409);
+});
+test("bloqueio de tentativas e entradas inválidas",async t=>{
+ const {call}=await setup(t);
+ const {code}=await call("locked",{password:"sala-123"});
+ for(let i=0;i<6;i++)await call("unlock",{code,password:"outra-senha"},401);
+ await call("unlock",{code,password:"sala-123"},429);
+ await call("list",{page:-1},400);await call("publish",{title:""},400);
+});

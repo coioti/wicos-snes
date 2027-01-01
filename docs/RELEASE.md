@@ -1,19 +1,19 @@
 ## Português
 
-- O servidor sala.codexus.dev vem configurado por padrão. Endereços personalizados são preservados.
-- Convide um amigo pelo link ou código de seis dígitos. Confira a identificação antes de aceitar.
-- Veja a disponibilidade do servidor e o ping entre jogadores. Use F2 para conversar ou pedir revanche.
-- A conexão tenta se recuperar automaticamente com uma sala de reserva. A transmissão prioriza a fluidez do vídeo.
-- Fechar sala mantém o jogo local do anfitrião. Sair da sala leva o convidado à biblioteca.
+- Em Jogar online → Salas públicas, escolha uma partida e clique em Entrar. O anfitrião aprova a entrada.
+- Em Privada, defina uma senha de 6 a 64 caracteres. Compartilhe a senha separadamente do link.
+- Por convite continua como padrão e funciona com o servidor antigo.
 
-Instale a 0.4.6 nos dois PCs. O servidor da 0.4.4 continua compatível. Windows x64, instalador sem assinatura digital. Confira SHA256SUMS.txt e faça backup de `%APPDATA%\WICOS SNES` antes de atualizar.
+**Administradores:** os novos modos exigem o servidor 0.4.7. Consulte ATUALIZAR.txt no ZIP do servidor e reinicie apenas a instância existente. O instalador do Windows não atualiza a VPS.
+
+Instale a 0.4.7 nos dois PCs. Windows x64, instalador sem assinatura digital. Verifique SHA256SUMS.txt e faça backup de `%APPDATA%\WICOS SNES`.
 
 ## English
 
-- The default room server is sala.codexus.dev. Custom settings are preserved.
-- Invite a friend by link or six-digit code. Compare the identifiers before accepting.
-- Check server availability and peer latency. Press F2 to chat or request a rematch.
-- Automatic reconnection uses a standby room. Streaming prioritizes frame rate.
-- Hosts can close the room and keep playing solo. Guests can leave for the library.
+- Select Jogar online → Salas públicas → Entrar to join a public room without a code. The host approves entry.
+- Choose Privada for a password-protected room. Share the password separately from the link.
+- Por convite remains the default and works with the previous server.
 
-Install 0.4.6 on both PCs. The 0.4.4 server remains compatible. Unsigned Windows x64 installer. Verify SHA256SUMS.txt and back up `%APPDATA%\WICOS SNES` before updating.
+**Administrators:** the new modes require room server 0.4.7. Back up server.js and restart only the existing instance after replacing it. The Windows installer does not update the VPS.
+
+Install 0.4.7 on both PCs. Unsigned Windows x64 installer. Verify SHA256SUMS.txt and back up `%APPDATA%\WICOS SNES`.

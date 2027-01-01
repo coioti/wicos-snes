@@ -1,7 +1,7 @@
 1 ICON "assets/wicos.ico"
 1 VERSIONINFO
-FILEVERSION 0,4,6,0
-PRODUCTVERSION 0,4,6,0
+FILEVERSION 0,4,7,0
+PRODUCTVERSION 0,4,7,0
 FILEOS 0x40004
 FILETYPE 1
 BEGIN
@@ -11,10 +11,10 @@ BEGIN
   BEGIN
    VALUE "CompanyName", "WICOS"
    VALUE "FileDescription", "WICOS SNES"
-   VALUE "FileVersion", "0.4.6.0"
+   VALUE "FileVersion", "0.4.7.0"
    VALUE "OriginalFilename", "WICOS-SNES.exe"
    VALUE "ProductName", "WICOS SNES"
-   VALUE "ProductVersion", "0.4.6.0"
+   VALUE "ProductVersion", "0.4.7.0"
   END
  END
  BLOCK "VarFileInfo"

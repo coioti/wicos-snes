@@ -1,1 +1,1 @@
-{"name":"wicos-salas","version":"0.4.4","private":true,"license":"GPL-3.0-or-later","engines":{"node":">=22"},"scripts":{"start":"node server.js","test":"node --test tests.js"}}
+{"name":"wicos-salas","version":"0.4.7","private":true,"license":"GPL-3.0-or-later","engines":{"node":">=22"},"scripts":{"start":"node server.js","test":"node --test tests.js"}}

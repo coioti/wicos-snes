@@ -733,3 +733,17 @@ body:has(#player:not([hidden])) #new-release,body:has(dialog[open]) #new-release
 #duoLog strong::after{content:"· ";}
 #duoLog small{color:#c4bbdd}
 dialog:has(#duoLog){width:min(94vw, max(480px,46vw))}
+#content .browseRooms{color:var(--a);border:1px solid var(--a);font-weight:700;padding:.8em}
+.modes,.roomRow{display:flex;align-items:center;gap:.55em;justify-content:space-between}
+.modes{background:var(--bg);padding:.28em;border-radius:.75em;margin:.6em 0}
+#content .modes button{flex:1;margin:0;font-weight:600;background:transparent;color:#cccede}
+#content .modes button[aria-pressed=true]{background:var(--a);color:#121425}
+#content .roomRow button{width:auto;flex:none;padding:.6em 1.1em}
+.secret{width:100%;padding:.72em;border:1px solid #847997;border-radius:.55em;background:var(--bg);color:white;margin-bottom:.5em}
+.hint{display:block;color:#c0c2d5;line-height:1.5;margin:.4em 0 .65em;overflow-wrap:anywhere}
+.roomList{max-height:44vh;overflow:auto;min-height:8em;padding:.4em 0;overflow-wrap:anywhere}
+.roomCard{background:var(--bg);border:1px solid #393d58;padding:1em;border-radius:.8em;margin-bottom:.55em}
+.roomCard small{margin:.35em 0 0;color:#7cdfbf}
+.roomCard b{font-size:1.05em}
+dialog:has(.lobby){width:min(94vw,max(500px,48vw))}
+dialog:has(.room-options){width:min(95vw,max(480px,44vw))}
