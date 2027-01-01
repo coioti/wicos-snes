@@ -37,9 +37,9 @@ sudo bash instalar.sh /www/server/nodejs/v24.0.0/bin/node</pre><p>Se o binário 
 <pre>cd /opt/wicos-instalacao
 bash conferir.sh https://<span data-host></span></pre>
 <p>O teste cria uma sala, simula a entrada, confere a identificação e encerra a sala. Continue depois que aparecer <strong>OK</strong>.</p></section>
-<section><h2>05　Conecte os dois computadores</h2>
-<p>Feche o WICOS SNES e faça backup de <code>%APPDATA%\WICOS SNES</code>. Extraia o ZIP de Windows e instale a versão 0.4.7 nos dois PCs. O instalador não tem assinatura digital. Compare o hash com o arquivo SHA256SUMS.txt do pacote.</p>
-<pre>Get-FileHash .\WICOS-SNES-Setup-0.4.7.exe -Algorithm SHA256</pre>
+<section><h2>05　Conecte os dois computadores</h2><p>O WICOS SNES 0.4.8 usa salas.wicos.online por padrão. Se você usa um servidor próprio, mantenha o mesmo endereço nos dois computadores.</p>
+<p>Feche o WICOS SNES e faça backup de <code>%APPDATA%\WICOS SNES</code>. Extraia o ZIP de Windows e instale a versão 0.4.8 nos dois PCs. O instalador não tem assinatura digital. Compare o hash com o arquivo SHA256SUMS.txt do pacote.</p>
+<pre>Get-FileHash .\WICOS-SNES-Setup-0.4.8.exe -Algorithm SHA256</pre>
 <p>Nos dois PCs, abra <b>Configurações → Servidor de salas</b>, informe o endereço abaixo, sem <code>/health</code>, e clique em <b>Testar e salvar</b>.</p>
 <pre>https://<span data-host></span></pre>
 <ol><li><b>Anfitrião</b> · abra Jogar online na biblioteca, escolha um jogo com modo para dois, clique em Criar sala e envie os seis dígitos em particular.</li><li><b>Convidado</b> · sem abrir um jogo, clique em Jogar online, digite os seis dígitos e clique em Entrar em uma sala.</li><li><b>Ambos</b> · confirmem por voz ou mensagem se a identificação de quatro dígitos coincide. Ela é só para conferência. O anfitrião clica em Aceitar jogador 2. Se não reconhecer o pedido, recuse e crie outra sala.</li></ol>
