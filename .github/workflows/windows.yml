@@ -85,29 +85,3 @@ jobs:
             signed/SHA256SUMS.txt
           if-no-files-found: error
           compression-level: 0
-
-  publish-047:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Release WICOS SNES 0.4.7 stable'
-    needs: build
-    runs-on: ubuntu-24.04
-    permissions:
-      actions: read
-      contents: write
-    steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
-        with:
-          persist-credentials: false
-      - name: Publish verified Windows and room server packages
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          gh run download "$GITHUB_RUN_ID" -n WICOS-unsigned -D dist
-          gh run download "$GITHUB_RUN_ID" -n WICOS-checksums -D dist
-          (cd server && zip -q ../dist/WICOS-SNES-0.4.7-Servidor-aaPanel.zip server.js package.json tests.js ATUALIZAR.txt LICENSE instalar.sh conferir.sh WICOS-SNES-0.4.7-Guia-aaPanel.html)
-          cp server/WICOS-SNES-0.4.7-Guia-aaPanel.html dist/
-          cd dist
-          unzip -tq WICOS-SNES-0.4.7-Servidor-aaPanel.zip
-          sha256sum WICOS-SNES-0.4.7-Servidor-aaPanel.zip WICOS-SNES-0.4.7-Guia-aaPanel.html >> SHA256SUMS.txt
-          sha256sum -c SHA256SUMS.txt
-          gh release create v0.4.7 WICOS-SNES-Setup-0.4.7.exe WICOS-SNES-0.4.7-Servidor-aaPanel.zip WICOS-SNES-0.4.7-Guia-aaPanel.html SHA256SUMS.txt --target "$GITHUB_SHA" --title "WICOS SNES 0.4.7 — Windows x64" --notes-file ../docs/RELEASE.md --latest
