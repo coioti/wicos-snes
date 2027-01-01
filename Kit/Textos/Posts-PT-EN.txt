@@ -1,0 +1,60 @@
+WICOS SNES   /   SUA INFÂNCIA AGORA É ONLINE
+Cada número corresponde à arte na pasta Artes. Para Reels, use as combinações no fim.
+Use o rodapé no idioma escolhido. Em Shorts e Reels, coloque o endereço no perfil.
+
+01  •  Quem era o seu jogador 2?
+PT  Aquele controle com o botão duro tinha dono certo aí também? Manda este post pra pessoa que dividia o sofá com você. Qual jogo vocês escolheriam pra revanche?
+EN  Remember who always got the controller with the sticky button? Send this to the person who shared your couch. Which game deserves a rematch?
+
+02  •  Dois endereços, uma partida
+PT  Meu amigo se mudou. A revanche continua de pé. No WICOS SNES, abra Jogar online e escolha uma sala pública ou uma sala com senha. O modo é experimental. Como ficou a conexão entre as cidades de vocês?
+EN  My friend moved away. The rematch is still on. Open online play in WICOS SNES and choose a public or password-protected room. Online play is experimental. How did your connection feel?
+
+03  •  Biblioteca
+PT  Você organiza seus jogos por ano, por gênero ou naquela pasta chamada “arrumar depois”? Clique em Adicionar pasta para importar seus arquivos SFC, SMC e ZIP de uma vez.
+EN  Sorted by year, genre, or a folder called “sort later”? Add a folder to import your SFC, SMC and ZIP files together.
+
+04  •  Sala privada
+PT  A final é só entre vocês. Em Jogar online, selecione Privada e crie uma senha exclusiva para a sala. Envie os dados em particular para sua dupla. Quem vai escolher o jogo?
+EN  Just the two of you tonight? Choose a private room and set a unique password. Share the details privately with your friend. Who gets to pick the game?
+
+05  •  Chat
+PT  “Essa não valeu, eu tava testando o botão.” 😅 Aperte F2 na sala para combinar a próxima partida. Qual era a desculpa mais usada na sua casa?
+EN  “That one didn’t count. I was testing the button.” Press F2 in the room to plan another round. What was your favorite excuse?
+
+06  •  Rebobinar
+PT  Faltou um pixel pro outro lado da plataforma? Numa partida local, segure R para voltar e tente de novo. Em qual fase você queria ter esse atalho quando era criança?
+EN  Missed the platform by one pixel? Hold R during local play to rewind and try again. Which level made you wish you had this as a kid?
+
+07  •  Salvar
+PT  “Só mais cinco minutinhos!” No PC, F5 salva o estado da partida e F8 recupera. Salve antes daquele trecho difícil e volte quando puder.
+EN  “Five more minutes!” On PC, F5 saves your state and F8 loads it. Save before that tricky stretch and come back when you’re ready.
+
+08  •  Multijogador local
+PT  Um PC, dois controles e uma regra da casa. Quem perde passa o controle. Configure os botões dos dois jogadores e escolha um jogo com modo para duas pessoas.
+EN  One PC, two controllers, one house rule. Loser passes the pad. Map both controllers and pick a game with a two-player mode.
+
+09  •  Capas
+PT  Sua biblioteca está sem capas? A busca é opcional e começa desligada. Vá a Configurações → Dados online → Ativados. A disponibilidade depende do título.
+EN  Missing box art? Online lookups are optional and off by default. Turn them on in Settings → Online data. Coverage varies by game.
+
+10  •  Comunidade
+PT  Estou desenvolvendo o WICOS SNES no Brasil. Se ele foi útil, marque o projeto com uma estrela no GitHub. Se faltou algo, descreva a ideia em https://github.com/coioti/wicos-snes/discussions/categories/ideas
+EN  I’m building WICOS SNES in Brazil. If it helped you, consider starring the project on GitHub. What would you add? https://github.com/coioti/wicos-snes/discussions/categories/ideas
+
+RODAPÉ PT
+WICOS SNES • Emulador gratuito para Windows x64. Jogos não incluídos.
+https://wicos.online • https://github.com/coioti/wicos-snes
+#WicosSNES #SuperNintendo #JogosRetro #Emulacao #CodigoAberto
+
+EN FOOTER
+WICOS SNES • Free emulator for Windows x64. Games not included.
+https://wicos.online/en/ • https://github.com/coioti/wicos-snes
+#WicosSNES #SNES #RetroGaming #Emulation #OpenSource
+
+VÍDEOS   /   VIDEOS
+01   Quem era seu jogador 2?   /   Who was your Player Two?   •  01 + 02
+02   Da pasta às capas   /   From folders to box art   •  03 + 09
+03   Revanche com senha   /   A private rematch   •  04 + 05
+04   Três teclas pra lembrar   /   Three keys to remember   •  07 + 06
+05   O que sua dupla quer?   /   What would your duo add?   •  08 + 10

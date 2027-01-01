@@ -1,0 +1,22 @@
+name: Publish WICOS SNES media kit
+on:
+  push:
+    branches: ['media/kit-049']
+    paths: ['Kit/**', '.github/workflows/kit-049.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Package the media kit and attach it to the existing release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          zip -qr WICOS-SNES-Kit-049.zip Kit
+          unzip -tq WICOS-SNES-Kit-049.zip
+          gh release upload v0.4.9 WICOS-SNES-Kit-049.zip
