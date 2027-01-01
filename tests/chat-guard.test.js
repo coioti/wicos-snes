@@ -1,7 +1,7 @@
 const test=require("node:test"),assert=require("node:assert/strict");
 const guard=require("../chat-guard");
 test("texto em português, placar, versões e emojis",()=>{
- for(const s of ["Oi! Vamos jogar?","1 x 0. Bora mais uma?","Versão 0.4.8","Já são 12:35","GG 👩‍🚀","Meu controle é o 2","Aí sim! <3"])
+ for(const s of ["Oi! Vamos jogar?","1 x 0. Bora mais uma?","Versão 0.4.9","Já são 12:35","GG 👩‍🚀","Meu controle é o 2","Aí sim! <3"])
   assert.equal(guard.check(s).text,s);
 });
 test("filtros independentes na saída e na entrada",()=>{

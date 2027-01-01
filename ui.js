@@ -719,6 +719,7 @@ function settings() {
   action("Verificar atualizações", showUpdates).id = "updates";
   updateBadge();
   action("Servidor de salas", () => roomSettings(settings));
+  action("Site oficial • wicos.online", () => showOfficial(true)).id = "website-settings";
   const support = action("Apoiar o projeto", showSupport);
   support.id = "support";
   support.insertAdjacentHTML("afterbegin", '<i data-lucide="heart" aria-hidden="true"></i>');
@@ -733,8 +734,9 @@ function settings() {
     "F5 salva • F8 carrega • Espaço pausa • R rebobina • Tab acelera • F11 tela cheia • Esc volta. Use ROMs .sfc, .smc ou ZIP.",
     content,
   );
-  node("small", "WICOS SNES 0.4.8 • bsnes 115.1 • GPLv3+", content);
+  node("small", "WICOS SNES 0.4.9 • bsnes 115.1 • GPLv3+", content);
 }
+click("official-site", () => showOfficial());
 click("settings", settings);
 api.remote(db.remote===true);
 render();

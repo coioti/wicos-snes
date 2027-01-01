@@ -1,15 +1,15 @@
 ## Português
 
-- O novo servidor oficial é **salas.wicos.online**. Ao abrir Jogar online, o app verifica a disponibilidade e a lista de salas antes de migrar. Até a primeira validação, pode usar o endereço anterior. Servidores personalizados são preservados.
-- O chat filtra links no envio e no recebimento e limita mensagens repetidas. Pressione **F2 → Silenciar jogador** para ocultar mensagens e pedidos de revanche sem interromper a partida.
-- O aplicativo verifica o formato e o tamanho dos dados recebidos e encerra a conexão em caso de excesso persistente.
+- Acesse [wicos.online](https://wicos.online/) pelo botão **Site oficial** da barra lateral ou em **Configurações**. Os atalhos abrem o navegador padrão.
+- Encontre o trailer, os downloads, o histórico de versões, a central de ajuda, o status dos serviços e as opções de apoio. A versão em inglês também está disponível.
+- O multiplayer usa **salas.wicos.online** e preserva servidores personalizados. O antigo servidor oficial deixa de receber consultas.
 
-Compatível com o servidor 0.4.7. Instale a 0.4.8 nos dois PCs. Instalador Windows x64 sem assinatura digital. Confira SHA256SUMS.txt e faça backup de `%APPDATA%\WICOS SNES` antes de atualizar.
+Instalador Windows x64 sem assinatura digital. Compare o hash com o SHA256SUMS.txt deste pacote. Antes de instalar, feche o aplicativo e faça backup de `%APPDATA%\WICOS SNES`. Compatível com o servidor de salas 0.4.7.
 
 ## English
 
-- **salas.wicos.online** is the new official server. The app verifies server health and the room directory before switching. The previous address may be used until the first successful check. Custom servers are preserved.
-- Chat filters incoming and outgoing links and limits repeated messages. Press **F2 → Silenciar jogador** to mute messages and rematch requests without interrupting play.
-- Incoming data is checked for format and size. Persistent excessive traffic ends the connection.
+- Open [wicos.online](https://wicos.online/en/) from **Site oficial** in the sidebar or Settings. Links launch in the default browser.
+- Access the trailer, downloads, release history, help, service status, donation options and English website.
+- Multiplayer uses **salas.wicos.online** and keeps custom servers. The previous official server is no longer queried.
 
-Compatible with room server 0.4.7. Install 0.4.8 on both PCs. Unsigned Windows x64 installer. Verify SHA256SUMS.txt and back up `%APPDATA%\WICOS SNES` before updating.
+Unsigned Windows x64 installer. Check the hash against SHA256SUMS.txt in this package. Close the app and back up `%APPDATA%\WICOS SNES` before installing. Compatible with room server 0.4.7.

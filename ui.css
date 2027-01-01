@@ -751,3 +751,22 @@ dialog:has(.room-options){width:min(95vw,max(480px,44vw))}
 #content .guardTools button{width:auto;color:#e6dbff;border:1px solid #70648e;padding:.55em .9em}
 #content .guardTools button[aria-pressed=true]{background:var(--a);color:#111328}
 #duoLog span{unicode-bidi:isolate}
+
+/* WICOS Online */
+#official-site {color:var(--a)}
+dialog:has(.website) {width:min(94vw,max(540px,46vw))}
+.web-banner {display:flex;align-items:center;gap:1em;padding:1.15em 1.35em;background:linear-gradient(110deg,#452678,#211936);border:1px solid #9162ce;border-radius:.85em}
+.web-banner img {width:4.3em}
+.web-banner strong {font-size:1.65em;letter-spacing:-.035em}
+.web-banner small,.website>small {display:block;color:#d4cce9}
+.web-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65em;margin:1.15em 0}
+#content .web-link {display:flex;align-items:center;text-align:left;gap:.7em;padding:.8em .95em;border:1px solid #ffffff1c}
+#content .web-grid .web-link {margin:0}
+#content .web-link span {flex:1}
+#content .web-link svg {width:1.2em;height:1.2em;color:var(--a)}
+#content .web-link svg:last-child {width:1em;opacity:.8}
+#content .web-link:is(:hover,:focus-visible) {background:#ac83ff22;border-color:var(--a)}
+#content .web-link[data-page=home] {background:var(--a);color:#101222;font-weight:bold}
+#content .web-link[data-page=home] svg {color:#101222}
+#content .website-error {color:#ffce80;grid-column:1/-1;user-select:text}
+.website>small {margin-bottom:.85em}

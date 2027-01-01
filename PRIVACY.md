@@ -29,10 +29,13 @@ Ao abrir Jogar online, o aplicativo consulta a disponibilidade do servidor escol
 Salas públicas e privadas
 Somente ao criar uma sala pública o título exibido, o código e um identificador ficam disponíveis no diretório. Confira se o nome do arquivo contém dados pessoais antes de publicar. A lista é atualizada a cada oito segundos enquanto aberta. Aceitar alguém transmite o jogo e pode revelar seu IP. A senha de uma sala privada é enviada ao servidor escolhido por HTTPS. Use uma senha exclusiva. O servidor fornecido mantém em memória um verificador scrypt com salt aleatório. A senha não entra no convite nem é gravada no disco pelo aplicativo.
 
-Chat na 0.4.8
+Chat na 0.4.9
 A filtragem é local e não envia o conteúdo do chat a serviços de moderação.
 Para reduzir spam, o app mantém por alguns segundos dados das mensagens
 recentes na memória da sessão. Silenciar jogador não altera o áudio do jogo.
 
 Transição do servidor oficial
-Ao abrir Jogar online pela primeira vez na transição, o app testa a disponibilidade e o diretório de https://salas.wicos.online. Até que ambos respondam, poderá usar https://sala.codexus.dev e tentar novamente ao reabrir o menu. Após a primeira validação bem-sucedida o aplicativo salva o novo endereço e deixa de consultar o anterior. Servidores personalizados são mantidos. Durante os testes, os servidores podem receber seu endereço IP.
+O servidor padrão é https://salas.wicos.online. O aplicativo reconhece o endereço oficial da versão antiga e o substitui localmente, sem enviar consultas a ele. Servidores personalizados são preservados.
+
+Site oficial
+Os atalhos abrem páginas fixas de https://wicos.online no navegador padrão apenas por iniciativa do usuário. Não são enviados códigos de sala, dados de jogos ou endereços de carteiras no link. O navegador faz a conexão com o site, que pode receber o endereço IP e informações normais da requisição. A consulta de versões e a verificação do instalador continuam no GitHub Releases.

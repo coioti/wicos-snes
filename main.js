@@ -77,6 +77,10 @@ else
         require("electron").net.fetch(url, options),
       ),
     );
+    ipcMain.handle("open-official", (event, key) => {
+      if (event.sender !== w.webContents || event.senderFrame !== w.webContents.mainFrame) return false;
+      return require("./official")(shell, key);
+    });
     ipcMain.on("article", (_, id) => {
       if (Number.isSafeInteger(id) && id > 0)
         shell.openExternal("https://pt.wikipedia.org/?curid=" + id);

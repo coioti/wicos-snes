@@ -33,6 +33,7 @@ function slot(n) {
   return file(active, ".save" + n);
 }
 contextBridge.exposeInMainWorld("api", {
+  openOfficial: key => ipc.invoke("open-official", key),
   onInvite: callback => { ipc.on("room-invite",(_,code)=>callback(code)); },
   signal: (base, data) => ipc.invoke("room-signal", base, data),
   checkUpdate: channel => ipc.invoke("update","check",channel === "beta" ? "beta" : "stable"),

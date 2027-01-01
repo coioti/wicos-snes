@@ -1,4 +1,4 @@
-WICOS SNES 0.4.8 • Windows x64 • Pré-lançamento
+WICOS SNES 0.4.9 • Windows x64 • Pré-lançamento
 Instale pelo pacote NSIS. Abra WICOS SNES no menu Iniciar.
 Para desinstalar, use Aplicativos instalados. Os dados são preservados.
 As consultas de mídia e textos começam desativadas. Para habilitar,
@@ -77,8 +77,8 @@ As saídas Full HD e 4K ampliam a imagem 4:3 para 1440x1080 ou 2880x2160
 antes do ajuste à janela. A resolução interna do SNES é preservada.
 O filtro CRT é aplicado na tela local. As sete conquistas são do aplicativo.
 
-SALAS ONLINE • 0.4.8
-1. Instale a 0.4.8 nos dois PCs. O endereço padrão é https://salas.wicos.online.
+SALAS ONLINE • 0.4.9
+1. Instale a 0.4.9 nos dois PCs. O endereço padrão é https://salas.wicos.online.
    Se já usa outro servidor, sua escolha será mantida. Para voltar ao oficial,
    abra Configurações > Servidor de salas > Usar servidor oficial.
    Abra Jogar online para consultar o indicador do servidor.
@@ -117,7 +117,7 @@ Marque Verificar ao abrir o WICOS SNES para receber um aviso dentro do app. Cliq
 A verificação SHA-256 confere a integridade do download e não substitui a assinatura do editor.
 Em Configurações > Apoiar o projeto, confira o endereço e a rede. As doações são opcionais.
 
-CHAT • 0.4.8
+CHAT • 0.4.9
 Pressione F2 e use Silenciar jogador para ocultar novas mensagens e pedidos
 de revanche. Reativar chat permite voltar a receber mensagens. O silêncio
 permanece se a dupla reconectar e termina quando você sai da sessão.
@@ -130,9 +130,19 @@ A proteção não identifica todo disfarce ou tentativa de golpe. Não compartil
 dados pessoais ou senhas. Uma conexão direta pode revelar seu endereço IP.
 Este recurso não exige alterações no servidor 0.4.7.
 
-MIGRAÇÃO DO SERVIDOR
-O novo endereço oficial é https://salas.wicos.online. A seleção é automática
-ao abrir Jogar online. Até a primeira validação, sala.codexus.dev permanece
-como endereço de transição. O endereço em uso aparece no menu.
-Se usa outro servidor, sua escolha é preservada. Para migrar manualmente,
-abra Configurações > Servidor de salas > Usar servidor oficial.
+SITE OFICIAL • 0.4.9
+Clique em Site oficial na barra lateral ou em Configurações. Escolha o destino
+para abri-lo no navegador. O site não é carregado ao iniciar o emulador.
+
+Página inicial    https://wicos.online/
+Trailer           https://wicos.online/#trailer
+Downloads         https://wicos.online/download
+Novidades         https://wicos.online/novidades
+Suporte           https://wicos.online/suporte
+Status            https://wicos.online/status
+Apoio             https://wicos.online/apoiar
+English           https://wicos.online/en/
+
+Servidor oficial de salas: https://salas.wicos.online
+O endereço oficial anterior é migrado sem conexão ao domínio antigo.
+Servidores personalizados são preservados.

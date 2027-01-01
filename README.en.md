@@ -7,31 +7,29 @@
 Organize your collection, set up two controllers and pick up where you left off.</p>
 
 <p align="center">
-  <a href="https://github.com/coioti/wicos-snes/releases/download/v0.4.8/WICOS-SNES-Setup-0.4.8.exe"><img src=".github/readme/download-en.png" width="265" alt="Download for Windows"></a>
+  <a href="https://github.com/coioti/wicos-snes/releases/download/v0.4.9/WICOS-SNES-Setup-0.4.9.exe"><img src=".github/readme/download-en.png" width="265" alt="Download for Windows"></a>
   <a href="https://wicos.online/en/"><img src=".github/readme/site-en.png" width="184" alt="Official website"></a>
 </p>
 
 <p align="center"><a href="https://wicos.online/en/"><strong>wicos.online</strong></a> &nbsp;·&nbsp; <a href="https://wicos.online/en/download">Downloads</a> &nbsp;·&nbsp; <a href="https://wicos.online/en/novidades">Release history</a> &nbsp;·&nbsp; <a href="https://wicos.online/en/status">Service status</a></p>
 
-<p align="center"><a href="https://wicos.online/en/#trailer"><strong>▶ Watch trailer 0.4.8 · 30 s</strong></a> &nbsp;·&nbsp; <a href="https://github.com/coioti/wicos-snes/releases/tag/v0.4.8">v0.4.8 · Stable release</a> &nbsp;·&nbsp; EXE · 162 MiB &nbsp;·&nbsp; <a href="https://github.com/coioti/wicos-snes/releases/download/v0.4.8/SHA256SUMS.txt">SHA-256</a> &nbsp;·&nbsp; <a href="https://wicos.online/en/suporte">Support</a> &nbsp;·&nbsp; <a href="https://wicos.online/en/apoiar">♡ Support the project</a></p>
+<p align="center"><a href="https://wicos.online/en/#trailer"><strong>▶ Watch trailer</strong></a> &nbsp;·&nbsp; <a href="https://github.com/coioti/wicos-snes/releases/tag/v0.4.9">v0.4.9 · Stable release</a> &nbsp;·&nbsp; Windows x64 &nbsp;·&nbsp; <a href="https://github.com/coioti/wicos-snes/releases/download/v0.4.9/SHA256SUMS.txt">SHA-256</a> &nbsp;·&nbsp; <a href="https://wicos.online/en/suporte">Support</a> &nbsp;·&nbsp; <a href="https://wicos.online/en/apoiar">♡ Support the project</a></p>
 
 The public installer is **unsigned**. Windows SmartScreen may display a warning. See the verification steps below before installing.
 
-## What’s new in 0.4.8
+## What's new in 0.4.9
 
-- **In-game chat.** Press `F2` during an online match to open chat. Choose **Silenciar jogador** to mute the other player and **Reativar chat** to hear from them again.
-- **Link and spam filters.** Chat blocks web addresses and limits repeated messages.
-- **New default server.** WICOS SNES uses `salas.wicos.online` and keeps your custom server if you set one.
+Open **Site oficial** in the sidebar or Settings to launch [wicos.online](https://wicos.online/en/) in your default browser. Choose the trailer, downloads, release history, help, service status or donations. The app preserves custom room servers and retires the old default server.
 
-[▶ Watch the 30-second trailer with English subtitles](https://wicos.online/en/#trailer)
+[![Official website shortcuts in WICOS SNES 0.4.9](.github/readme/official.png)](https://wicos.online/en/)
 
 ### Play online
 
-Install 0.4.8 on both PCs and open **Jogar online**. Choose **Pública** to list your game or **Privada** to require a password. To join without a code, select **Salas públicas → Entrar** and wait for the host to approve.
+Install 0.4.9 on both PCs and open **Jogar online**. Choose **Pública** to list your game or **Privada** to require a password. To join without a code, select **Salas públicas → Entrar** and wait for the host to approve.
 
 If the list is unavailable, try **Por convite**. Manual invitations work without a configured server. Only VPS administrators need the server download. Public and private rooms require server version 0.4.7.
 
-[Room server (ZIP)](https://github.com/coioti/wicos-snes/releases/download/v0.4.7/WICOS-SNES-0.4.7-Servidor-aaPanel.zip) · [Download aaPanel guide (HTML, PT-BR)](https://github.com/coioti/wicos-snes/releases/download/v0.4.7/WICOS-SNES-0.4.7-Guia-aaPanel.html) · [Source code (ZIP)](https://github.com/coioti/wicos-snes/archive/refs/tags/v0.4.8.zip)
+[Room server (ZIP)](https://github.com/coioti/wicos-snes/releases/download/v0.4.7/WICOS-SNES-0.4.7-Servidor-aaPanel.zip) · [Download aaPanel guide (HTML, PT-BR)](https://github.com/coioti/wicos-snes/releases/download/v0.4.7/WICOS-SNES-0.4.7-Guia-aaPanel.html) · [Source code (ZIP)](https://github.com/coioti/wicos-snes/releases/download/v0.4.9/WICOS-SNES-0.4.9-Source.zip)
 
 ![Coioti’s library with Donkey Kong Country selected](.github/readme/library.webp)
 
@@ -39,10 +37,10 @@ If the list is unavailable, try **Por convite**. Manual invitations work without
 
 ## From a folder to your first game
 
-1. **Verify the download.** Open PowerShell in your Downloads folder and run the command below. Compare the result with [SHA256SUMS.txt](https://github.com/coioti/wicos-snes/releases/download/v0.4.8/SHA256SUMS.txt). If they differ, discard the file. A matching hash checks integrity but does not verify the publisher.
+1. **Verify the download.** Open PowerShell in your Downloads folder and run the command below. Compare the result with `SHA256SUMS.txt` from the same 0.4.9 package. If they differ, discard the file. A matching hash checks integrity but does not verify the publisher.
 
    ```powershell
-   Get-FileHash .\WICOS-SNES-Setup-0.4.8.exe -Algorithm SHA256
+   Get-FileHash .\WICOS-SNES-Setup-0.4.9.exe -Algorithm SHA256
    ```
 
 2. **Install the emulator.** Run the verified installer for your Windows account. Open **WICOS SNES** from the Start menu.

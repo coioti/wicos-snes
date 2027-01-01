@@ -36,7 +36,7 @@ function showUpdates() {
   by("new-release")?.remove();
   panel("Atualizações");
   modal.scrollTop = 0;
-  node("small","WICOS SNES 0.4.8  ·  Windows x64",content);
+  node("small","WICOS SNES 0.4.9  ·  Windows x64",content);
   const row = node("label","Canal de atualização",content,"line");
   const select = node("select","",row);
   select.id = "update-channel";
@@ -61,6 +61,9 @@ function showUpdates() {
   status.id = "update-status";
   status.setAttribute("role","status");
   node("div","",content).id = "update-actions";
+  officialButton(content, "news", "Histórico de versões", "newspaper");
+  officialButton(content, "download", "Downloads e SHA-256", "download");
+  icons();
   if (["available","checking"].includes(updateState.state)) paintUpdate();
   else checkVersion();
 }

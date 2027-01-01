@@ -65,6 +65,8 @@ function showSupport() {
   }
   selectWallet(supportWallets[0]);
   node("p", "O QR Code contém só o endereço. Confira a rede e o endereço na sua carteira. ETH e BNB usam o mesmo endereço em redes diferentes.", box);
+  officialButton(box, "support", "Apoiar pelo site", "heart");
+  icons();
   action("← Voltar às configurações", () => {
     settings();
     by("support").focus();

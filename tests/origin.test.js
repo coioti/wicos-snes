@@ -1,21 +1,11 @@
-const {test}=require("node:test"),assert=require("node:assert/strict");
-const {resolve,previous,official}=require("../room-origin");
-const ok=async(url,data)=>{
-  assert.equal(url,official);
-  return data.action==="health"?{status:200}:{status:200,result:{rooms:[],total:0}};
-};
-test("migra instalações novas e o endereço oficial anterior",async()=>{
- for(const value of [undefined,previous,previous+"/",official])
-  assert.equal(await resolve(value,false,ok),official);
+const {test} = require("node:test"), assert = require("node:assert/strict");
+const {official,preferred} = require("../room-origin");
+test("migração local do antigo servidor oficial sem fallback de rede", () => {
+  assert.equal(official, "https://salas.wicos.online");
+  for (const u of [undefined, "", "https://sala.codexus.dev", "https://SALA.codexus.dev/", official+"/"])
+    assert.equal(preferred(u),official);
 });
-test("DNS offline, lista antiga e respostas inválidas conservam o endereço anterior",async()=>{
- for(const fail of [async()=>{throw Error()},async()=>({status:0}),async()=>({status:200,result:{}}),async(u,d)=>({status:d.action==="list"?404:200})])
-   assert.equal(await resolve(previous,false,fail),previous);
-});
-test("mantém servidor personalizado sem consulta a terceiros e não regride após migrar",async()=>{
- let called=0;const spy=()=>called++;
- for(const url of ["https://salas.exemplo.org",previous+".example.org","http://127.0.0.1:32144"])
-  assert.equal(await resolve(url,false,spy),url);
- assert.equal(await resolve(official,true,spy),official);
- assert.equal(called,0);
+test("preserva servidores personalizados",()=>{
+  for (const u of ["https://salas.exemplo.org", "https://sala.codexus.dev.example.org", "http://127.0.0.1:32144","https://sala.codexus.dev:8443"])
+    assert.equal(preferred(u),u);
 });
