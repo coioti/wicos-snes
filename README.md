@@ -3,6 +3,11 @@
 </p>
 <p align="center"><strong>Português (Brasil)</strong> · <a href="README.en.md">English</a></p>
 
+<p align="center">
+  <a href="https://github.com/coioti/wicos-snes"><img alt="Dê uma estrela no GitHub" src="https://img.shields.io/github/stars/coioti/wicos-snes?style=for-the-badge&amp;label=Star&amp;color=d4ff3b"></a><br>
+  <a href="https://github.com/coioti/wicos-snes"><strong>★ Dê uma estrela no GitHub</strong></a> · <a href="https://github.com/coioti/wicos-snes/discussions/categories/ideas">Sugerir uma ideia</a> · <a href="docs/PRESS.md">Sala de imprensa</a> · <a href="https://github.com/coioti/wicos-snes/releases/download/v0.4.9/WICOS-SNES-Kit-049.zip">Baixar kit de divulgação (ZIP)</a>
+</p>
+
 <p align="center"><strong>Emulador de Super Nintendo para Windows x64</strong><br>
 Organize sua coleção, configure dois controles e retome a partida de onde parou.</p>
 

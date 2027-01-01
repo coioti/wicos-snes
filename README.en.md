@@ -3,6 +3,11 @@
 </p>
 <p align="center"><a href="README.md">Português (Brasil)</a> · <strong>English</strong></p>
 
+<p align="center">
+  <a href="https://github.com/coioti/wicos-snes"><img alt="Star the project on GitHub" src="https://img.shields.io/github/stars/coioti/wicos-snes?style=for-the-badge&amp;label=Star&amp;color=d4ff3b"></a><br>
+  <a href="https://github.com/coioti/wicos-snes"><strong>★ Star the project on GitHub</strong></a> · <a href="https://github.com/coioti/wicos-snes/discussions/categories/ideas">Suggest a feature</a> · <a href="docs/PRESS.md">Press room</a> · <a href="https://github.com/coioti/wicos-snes/releases/download/v0.4.9/WICOS-SNES-Kit-049.zip">Download creator kit (ZIP)</a>
+</p>
+
 <p align="center"><strong>Super Nintendo emulator for Windows x64</strong><br>
 Organize your collection, set up two controllers and pick up where you left off.</p>
 
