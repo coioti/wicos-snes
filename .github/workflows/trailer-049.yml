@@ -1,0 +1,21 @@
+name: WICOS site trailer 0.4.9
+on:
+  push:
+    branches: ['media/trailer-049']
+    paths: ['media/**', '.github/workflows/trailer-049.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Attach trailer and captions to v0.4.9
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release upload v0.4.9 media/pt.vtt media/en.vtt media/poster.webp
+          gh release upload v0.4.9 media/WICOS-SNES-0.4.9-Trailer-PTBR-1080p.mp4
