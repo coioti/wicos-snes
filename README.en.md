@@ -11,13 +11,23 @@ Organize your collection, set up two controllers and pick up where you left off.
   <a href="https://coioti.github.io/wicos-snes/en.html"><img src=".github/readme/site-en.png" width="184" alt="Official website"></a>
 </p>
 
-<p align="center"><a href="https://coioti.github.io/wicos-snes/en.html#trailer"><strong>▶ Watch trailer · 30 s</strong></a> &nbsp;·&nbsp; <a href="https://github.com/coioti/wicos-snes/releases/tag/v0.4.8">v0.4.8 · Stable release</a> &nbsp;·&nbsp; EXE · 162 MiB &nbsp;·&nbsp; <a href="https://github.com/coioti/wicos-snes/releases/download/v0.4.8/SHA256SUMS.txt">SHA-256</a> &nbsp;·&nbsp; <a href="https://coioti.github.io/wicos-snes/en.html#help">Support</a> &nbsp;·&nbsp; <a href="https://coioti.github.io/wicos-snes/en.html#donate">♡ Support the project</a></p>
+<p align="center"><a href="https://coioti.github.io/wicos-snes/en.html#trailer"><strong>▶ Watch trailer 0.4.8 · 30 s</strong></a> &nbsp;·&nbsp; <a href="https://github.com/coioti/wicos-snes/releases/tag/v0.4.8">v0.4.8 · Stable release</a> &nbsp;·&nbsp; EXE · 162 MiB &nbsp;·&nbsp; <a href="https://github.com/coioti/wicos-snes/releases/download/v0.4.8/SHA256SUMS.txt">SHA-256</a> &nbsp;·&nbsp; <a href="https://coioti.github.io/wicos-snes/en.html#help">Support</a> &nbsp;·&nbsp; <a href="https://coioti.github.io/wicos-snes/en.html#donate">♡ Support the project</a></p>
 
 The public installer is **unsigned**. Windows SmartScreen may display a warning. See the verification steps below before installing.
 
-**Chat and updates in 0.4.8** · Press F2 to chat or mute the other player. The chat filters links and limits repeated messages. In Configurações → Verificar atualizações, choose Estável (default) for stable releases or Beta to include pre-releases. Enable Verificar ao abrir o WICOS SNES for in-app alerts. Select Ver novidades to review changes before downloading.
+## What’s new in 0.4.8
 
-**Online rooms · 0.4.8** · Install 0.4.8 on both PCs. The official server is salas.wicos.online. Custom server settings are preserved. In Jogar online choose Pública to list the game or Privada to require a password. Use Salas públicas → Entrar to join without typing a code and wait for host approval. These modes require room server 0.4.7. If the directory is unavailable, choose Por convite. Only the VPS administrator needs the server package. Without a configured server, use a manual invitation.
+- **In-game chat.** Press `F2` during an online match to open chat. Choose **Silenciar jogador** to mute the other player and **Reativar chat** to hear from them again.
+- **Link and spam filters.** Chat blocks web addresses and limits repeated messages.
+- **New default server.** WICOS SNES uses `salas.wicos.online` and keeps your custom server if you set one.
+
+[▶ Watch the 30-second trailer with English subtitles](https://coioti.github.io/wicos-snes/en.html#trailer)
+
+### Play online
+
+Install 0.4.8 on both PCs and open **Jogar online**. Choose **Pública** to list your game or **Privada** to require a password. To join without a code, select **Salas públicas → Entrar** and wait for the host to approve.
+
+If the list is unavailable, try **Por convite**. Manual invitations work without a configured server. Only VPS administrators need the server download. Public and private rooms require server version 0.4.7.
 
 [Room server (ZIP)](https://github.com/coioti/wicos-snes/releases/download/v0.4.7/WICOS-SNES-0.4.7-Servidor-aaPanel.zip) · [Download aaPanel guide (HTML, PT-BR)](https://github.com/coioti/wicos-snes/releases/download/v0.4.7/WICOS-SNES-0.4.7-Guia-aaPanel.html) · [Source code (ZIP)](https://github.com/coioti/wicos-snes/archive/refs/tags/v0.4.8.zip)
 
@@ -50,11 +60,15 @@ The public installer is **unsigned**. Windows SmartScreen may display a warning.
 
 ## Keyboard shortcuts
 
+`F2` opens chat in online matches.
+
 | Save | Load | Pause | Rewind | Fast-forward | Full screen | Library |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | `F5` | `F8` | `Space` | `R` | `Tab` | `F11` | `Esc` |
 
 ## Backups and updates
+
+In Configurações → Verificar atualizações, choose Estável (default) for stable releases or Beta to include pre-releases. Enable Verificar ao abrir o WICOS SNES for in-app alerts. Select Ver novidades to review changes before downloading.
 
 Close the emulator and back up `%APPDATA%\WICOS SNES` before upgrading. Save states can depend on the bsnes version. Uninstalling through **Windows Settings → Apps → Installed apps** leaves your data in place.
 
