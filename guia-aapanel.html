@@ -3,18 +3,18 @@
 *{box-sizing:border-box}body{margin:0;background:#0d0c1b;color:#e9e7fa;font:17px/1.56 system-ui,sans-serif}main{max-width:840px;margin:auto;padding:38px 5% 72px}h1{font-size:clamp(32px,6vw,51px);letter-spacing:-.05em;line-height:1.08;margin:18px 0}h2{font-size:24px;line-height:1.2;margin-top:0}b,code,a,small{color:#d3b4ff}small{letter-spacing:2px;font-weight:bold}section,aside{background:#19172c;border:1px solid #353153;padding:22px;border-radius:18px;margin-top:20px}aside{border-color:#a787f8}pre{background:#090915;border-radius:10px;padding:14px;color:#9df3d9;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}li{margin-bottom:10px}input,button{border:1px solid #9270d0;border-radius:9px;font:inherit;padding:10px;max-width:100%}input{background:#100e20;color:white;width:100%;margin:9px 0}button{background:#c9a6ff;color:#120d27;cursor:pointer;font-size:14px;font-weight:bold}strong{color:#9df3d9}code{overflow-wrap:anywhere}ol,ul{padding-left:23px}summary{cursor:pointer;font-weight:650}details{border-bottom:1px solid #453c63;padding:12px 0}footer{margin-top:26px;font-size:14px}
 @media print{body,section,aside,pre,input{background:white;color:black}b,strong,code,a,small{color:#37255e}button{display:none}pre,li,h2{break-inside:avoid}main{padding:0}section{break-inside:avoid}body{font-size:11pt}}
 </style><main>
-<small>WICOS SNES　/　0.4.4　/　VPS</small>
+<small>WICOS SNES　/　0.4.7　/　VPS</small>
 <h1>Coloque as salas no ar</h1>
 <p>Guia para Ubuntu 24.04 com aaPanel, Nginx e Node.js 24. O servidor troca os dados de conexão. O anfitrião roda o jogo e transmite a partida ao convidado. A VPS não precisa de ROMs, banco de dados ou placa de vídeo.</p>
 <aside><label for="host"><b>Seu subdomínio</b> · sem https:// e sem barra</label><input id="host" placeholder="salas.exemplo.com" spellcheck="false" autocomplete="off"><p id="note" role="status">Os exemplos usam um endereço fictício. Substitua pelo seu domínio.</p>
 <button onclick="window.print()">Imprimir ou salvar em PDF</button></aside>
-<section><h2>01　Prepare o domínio</h2>
+<section><h2>Atualizar uma VPS existente</h2><p>Não crie um segundo processo. Confira quem usa a porta com <code>ss -ltnp | grep 32144</code>. Faça backup do server.js ativo fora do site, substitua-o pelo arquivo da versão 0.4.7 e reinicie apenas o serviço identificado, em horário sem partidas. Preserve o proxy e o certificado. O arquivo ATUALIZAR.txt detalha o procedimento.</p><p>Teste a lista no terminal. Uma lista vazia é uma resposta válida.</p><pre>curl -fsS -H 'Content-Type: application/json' -d '{"action":"list"}' http://127.0.0.1:32144/v1/rooms</pre><p>Para uma instalação nova, siga as etapas abaixo.</p></section><section><h2>01　Prepare o domínio</h2>
 <ol><li>Escolha um subdomínio livre, como <b data-host></b>. No provedor de DNS, crie um registro <b>A</b> com o nome do subdomínio e o IPv4 público da VPS. Se usar Cloudflare, comece com “Somente DNS”. Só use AAAA se a VPS atender por IPv6.</li>
 <li>Confirme que as portas TCP 80 e 443 chegam ao Nginx no firewall da VPS e no painel do provedor. Mantenha a porta <b>32144</b> interna. Preserve as regras de SSH e do aaPanel.</li>
 <li>Em <b>Website → Node Project → Manage versions</b>, instale Node.js 24 se necessário. Algumas versões do painel mostram o gerenciador de Node em App Store. O servidor só usa módulos nativos.</li></ol>
 <p>Use uma VPS com Nginx já configurado. Se seu painel usa Apache ou OpenLiteSpeed, evite trocar o servidor web de sites existentes só para seguir este guia.</p></section>
 <section><h2>02　Instale o servidor de salas</h2>
-<p>Em <b>Files</b>, crie a pasta <code>/opt/wicos-instalacao</code> fora dos sites públicos. Envie apenas <code>WICOS-SNES-0.4.4-Servidor-aaPanel.zip</code> e extraia nessa pasta. Confirme que <code>server.js</code> e <code>instalar.sh</code> estão diretamente nela. Abra o Terminal do aaPanel ou SSH.</p>
+<p>Em <b>Files</b>, crie a pasta <code>/opt/wicos-instalacao</code> fora dos sites públicos. Envie apenas <code>WICOS-SNES-0.4.7-Servidor-aaPanel.zip</code> e extraia nessa pasta. Confirme que <code>server.js</code> e <code>instalar.sh</code> estão diretamente nela. Abra o Terminal do aaPanel ou SSH.</p>
 <pre>cd /opt/wicos-instalacao
 ls server.js instalar.sh conferir.sh
 sudo bash instalar.sh
@@ -38,13 +38,13 @@ sudo bash instalar.sh /www/server/nodejs/v24.0.0/bin/node</pre><p>Se o binário 
 bash conferir.sh https://<span data-host></span></pre>
 <p>O teste cria uma sala, simula a entrada, confere a identificação e encerra a sala. Continue depois que aparecer <strong>OK</strong>.</p></section>
 <section><h2>05　Conecte os dois computadores</h2>
-<p>Feche o WICOS SNES e faça backup de <code>%APPDATA%\WICOS SNES</code>. Extraia o ZIP de Windows e instale a versão 0.4.4 nos dois PCs. É um instalador de teste sem assinatura digital. Compare o hash com o arquivo SHA256SUMS.txt do pacote.</p>
-<pre>Get-FileHash .\WICOS-SNES-Setup-0.4.4.exe -Algorithm SHA256</pre>
+<p>Feche o WICOS SNES e faça backup de <code>%APPDATA%\WICOS SNES</code>. Extraia o ZIP de Windows e instale a versão 0.4.7 nos dois PCs. O instalador não tem assinatura digital. Compare o hash com o arquivo SHA256SUMS.txt do pacote.</p>
+<pre>Get-FileHash .\WICOS-SNES-Setup-0.4.7.exe -Algorithm SHA256</pre>
 <p>Nos dois PCs, abra <b>Configurações → Servidor de salas</b>, informe o endereço abaixo, sem <code>/health</code>, e clique em <b>Testar e salvar</b>.</p>
 <pre>https://<span data-host></span></pre>
 <ol><li><b>Anfitrião</b> · abra Jogar online na biblioteca, escolha um jogo com modo para dois, clique em Criar sala e envie os seis dígitos em particular.</li><li><b>Convidado</b> · sem abrir um jogo, clique em Jogar online, digite os seis dígitos e clique em Entrar em uma sala.</li><li><b>Ambos</b> · confirmem por voz ou mensagem se a identificação de quatro dígitos coincide. Ela é só para conferência. O anfitrião clica em Aceitar jogador 2. Se não reconhecer o pedido, recuse e crie outra sala.</li></ol>
 <p>O convidado usa o controle P1 do próprio computador como P2 remoto. A sala espera até cinco minutos. Depois de conectados, podem continuar jogando. Um servidor de sinalização confiável é necessário porque ele participa da negociação. A conexão direta pode revelar seu IP ao outro jogador.</p></section>
-<section><h2>06　Se algo der errado</h2>
+<section><h2>Novos modos</h2><p>Em Jogar online, escolha Pública para exibir o título na lista. O convidado usa Salas públicas → Entrar. Para impedir que a sala apareça na lista e exigir senha, selecione Privada e compartilhe a senha separadamente do convite.</p></section><section><h2>06　Se algo der errado</h2>
 <details open><summary>Erro 502 ou servidor indisponível</summary><pre>sudo systemctl status wicos-salas --no-pager
 sudo journalctl -u wicos-salas -n 30 --no-pager
 curl -fsS http://127.0.0.1:32144/health</pre><p>Se o teste local falhar, confira a instalação e a porta. Se funcionar localmente, confira o proxy, DNS, certificado e caminho. No app, não use o endereço do painel ou 127.0.0.1 para acessar a VPS.</p></details>
