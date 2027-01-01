@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://coioti.github.io/wicos-snes/"><img src=".github/readme/banner.png" alt="WICOS SNES" width="100%"></a>
+  <a href="https://wicos.online/"><img src=".github/readme/banner.png" alt="WICOS SNES" width="100%"></a>
 </p>
 <p align="center"><strong>Português (Brasil)</strong> · <a href="README.en.md">English</a></p>
 
@@ -8,10 +8,12 @@ Organize sua coleção, configure dois controles e retome a partida de onde paro
 
 <p align="center">
   <a href="https://github.com/coioti/wicos-snes/releases/download/v0.4.8/WICOS-SNES-Setup-0.4.8.exe"><img src=".github/readme/download-pt.png" width="265" alt="Baixar para Windows"></a>
-  <a href="https://coioti.github.io/wicos-snes/"><img src=".github/readme/site-pt.png" width="184" alt="Site oficial"></a>
+  <a href="https://wicos.online/"><img src=".github/readme/site-pt.png" width="184" alt="Site oficial"></a>
 </p>
 
-<p align="center"><a href="https://coioti.github.io/wicos-snes/#trailer"><strong>▶ Assistir ao trailer 0.4.8 · 30 s</strong></a> &nbsp;·&nbsp; <a href="https://github.com/coioti/wicos-snes/releases/tag/v0.4.8">v0.4.8 · Versão estável</a> &nbsp;·&nbsp; EXE · 162 MiB &nbsp;·&nbsp; <a href="https://github.com/coioti/wicos-snes/releases/download/v0.4.8/SHA256SUMS.txt">SHA-256</a> &nbsp;·&nbsp; <a href="https://coioti.github.io/wicos-snes/#help">Suporte</a> &nbsp;·&nbsp; <a href="https://coioti.github.io/wicos-snes/#donate">♡ Apoiar o projeto</a></p>
+<p align="center"><a href="https://wicos.online/"><strong>wicos.online</strong></a> &nbsp;·&nbsp; <a href="https://wicos.online/download">Downloads</a> &nbsp;·&nbsp; <a href="https://wicos.online/novidades">Histórico de versões</a> &nbsp;·&nbsp; <a href="https://wicos.online/status">Status dos serviços</a></p>
+
+<p align="center"><a href="https://wicos.online/#trailer"><strong>▶ Assistir ao trailer 0.4.8 · 30 s</strong></a> &nbsp;·&nbsp; <a href="https://github.com/coioti/wicos-snes/releases/tag/v0.4.8">v0.4.8 · Versão estável</a> &nbsp;·&nbsp; EXE · 162 MiB &nbsp;·&nbsp; <a href="https://github.com/coioti/wicos-snes/releases/download/v0.4.8/SHA256SUMS.txt">SHA-256</a> &nbsp;·&nbsp; <a href="https://wicos.online/suporte">Suporte</a> &nbsp;·&nbsp; <a href="https://wicos.online/apoiar">♡ Apoiar o projeto</a></p>
 
 O instalador público ainda **não tem assinatura digital**. O Windows pode exibir um alerta do SmartScreen. Veja abaixo como conferir o arquivo antes de instalar.
 
@@ -21,7 +23,7 @@ O instalador público ainda **não tem assinatura digital**. O Windows pode exib
 - **Bloqueio de links e antispam.** O chat bloqueia endereços da web e limita mensagens repetidas.
 - **Novo servidor padrão.** O WICOS SNES usa `salas.wicos.online`. Se você configurou um servidor personalizado, o aplicativo mantém a sua escolha.
 
-[▶ Veja o chat e as salas no trailer de 30 segundos](https://coioti.github.io/wicos-snes/#trailer)
+[▶ Veja o chat e as salas no trailer de 30 segundos](https://wicos.online/#trailer)
 
 ### Como jogar online
 
@@ -88,7 +90,7 @@ A compilação verifica os downloads do Electron e do bsnes, compila o núcleo e
 
 ## Suporte e contribuições
 
-[Perguntas frequentes](https://coioti.github.io/wicos-snes/#help) · [Manual](LEIA-ME.txt) · [Relatar um problema](https://github.com/coioti/wicos-snes/issues/new) · [Como contribuir](CONTRIBUTING.md)
+[Perguntas frequentes](https://wicos.online/suporte) · [Manual](LEIA-ME.txt) · [Relatar um problema](https://github.com/coioti/wicos-snes/issues/new) · [Como contribuir](CONTRIBUTING.md)
 
 ## Code signing policy
 
