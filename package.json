@@ -1,6 +1,6 @@
 {
   "dependencies": {
-    "koffi": "2.14.1",
+    "koffi": "3.6.0",
     "lucide": "0.468.0",
     "yauzl": "3.4.0"
   },
